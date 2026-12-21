@@ -184,9 +184,9 @@ export default function AIImageUpgradePopup({ onClose }: Props) {
             margin: "0 0 20px", lineHeight: 1.6,
           }}>
             Free plan has no image credits.{" "}
-            <strong style={{ color: "rgba(255,255,255,0.78)" }}>Creator Lite</strong> starts at 100 credits/mo,{" "}
-            <strong style={{ color: "rgba(255,255,255,0.78)" }}>Creator Spark</strong> gives 250 credits/mo, and{" "}
-            <strong style={{ color: "rgba(255,255,255,0.78)" }}>Creator Odyssey</strong> gives 500 credits/mo — all 7 models included.
+            <strong style={{ color: "rgba(255,255,255,0.78)" }}>Creator Lite</strong> starts at 1,200 credits/mo,{" "}
+            <strong style={{ color: "rgba(255,255,255,0.78)" }}>Creator Spark</strong> gives 2,500 credits/mo, and{" "}
+            <strong style={{ color: "rgba(255,255,255,0.78)" }}>Creator Odyssey</strong> gives 5,200 credits/mo — all 4 models included.
           </p>
 
           {/* Stats comparison row — 3 plans */}
@@ -198,7 +198,7 @@ export default function AIImageUpgradePopup({ onClose }: Props) {
               background: "rgba(102,126,234,0.07)", border: "1px solid rgba(102,126,234,0.2)",
               borderRadius: "12px", padding: "12px 8px", textAlign: "center", transition: "all 0.2s",
             }}>
-              <div style={{ fontSize: "1.3rem", fontWeight: 900, color: "#818cf8", letterSpacing: "-0.03em" }}>100</div>
+              <div style={{ fontSize: "1.3rem", fontWeight: 900, color: "#818cf8", letterSpacing: "-0.03em" }}>1,200</div>
               <div style={{ fontSize: "0.65rem", color: "rgba(255,255,255,0.4)", fontWeight: 600, marginTop: "2px" }}>cr/mo<br />Lite</div>
             </div>
 
@@ -210,7 +210,7 @@ export default function AIImageUpgradePopup({ onClose }: Props) {
                 fontSize: "1.3rem", fontWeight: 900, letterSpacing: "-0.03em",
                 background: "linear-gradient(90deg, #667eea, #a78bfa)",
                 WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
-              }}>250</div>
+              }}>2,500</div>
               <div style={{ fontSize: "0.65rem", color: "rgba(255,255,255,0.5)", fontWeight: 600, marginTop: "2px" }}>cr/mo<br />Spark ⭐</div>
             </div>
 
@@ -218,7 +218,7 @@ export default function AIImageUpgradePopup({ onClose }: Props) {
               background: "rgba(240,147,251,0.07)", border: "1px solid rgba(240,147,251,0.2)",
               borderRadius: "12px", padding: "12px 8px", textAlign: "center", transition: "all 0.2s",
             }}>
-              <div style={{ fontSize: "1.3rem", fontWeight: 900, color: "#f093fb", letterSpacing: "-0.03em" }}>500</div>
+              <div style={{ fontSize: "1.3rem", fontWeight: 900, color: "#f093fb", letterSpacing: "-0.03em" }}>5,200</div>
               <div style={{ fontSize: "0.65rem", color: "rgba(255,255,255,0.4)", fontWeight: 600, marginTop: "2px" }}>cr/mo<br />Odyssey</div>
             </div>
           </div>
@@ -229,7 +229,7 @@ export default function AIImageUpgradePopup({ onClose }: Props) {
             gap: "7px", marginBottom: "20px",
           }}>
             {[
-              { icon: "🤖", label: "All 7 AI models unlocked" },
+              { icon: "🤖", label: "All 4 AI models unlocked" },
               { icon: "✏️", label: "Edit in image editor" },
               { icon: "🎨", label: "8 art styles included" },
               { icon: "⚡", label: "Daily credit caps per plan" },
@@ -266,12 +266,12 @@ export default function AIImageUpgradePopup({ onClose }: Props) {
                 fontSize: "1.35rem", fontWeight: 900, color: "#a5b4fc",
                 letterSpacing: "-0.03em",
               }}>
-                ₹99<span style={{ fontSize: "0.72rem", fontWeight: 600 }}>/mo</span>
+                ₹999<span style={{ fontSize: "0.72rem", fontWeight: 600 }}>/mo</span>
                 {" "}·{" "}
-                $3<span style={{ fontSize: "0.72rem", fontWeight: 600 }}>/mo</span>
+                $11.99<span style={{ fontSize: "0.72rem", fontWeight: 600 }}>/mo</span>
               </span>
               <span style={{ fontSize: "0.68rem", color: "rgba(255,255,255,0.3)", display: "block", marginTop: 2 }}>
-                Creator Lite · Spark ₹499 · Odyssey ₹999
+                Creator Lite · Spark ₹1,999 · Odyssey ₹3,999
               </span>
             </div>
             <span style={{ marginLeft: "auto", flexShrink: 0,

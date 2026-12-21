@@ -3,7 +3,7 @@ import LandingPageClient from "../components/LandingPageClient";
 
 export const metadata: Metadata = {
   title: "Scenith – AI Content Creation & Content Planner for your Social Posts.",
-  description: "Create AI images, videos and voiceovers, then plan what to post next with Content Engine. Scenith gives creators one workspace for making content and organising it across Instagram, TikTok, YouTube and X. 50 free credits monthly.",
+  description: "Create AI images, videos and voiceovers, then plan what to post next with Content Engine. Scenith gives creators one workspace for making content and organising it across Instagram, TikTok, YouTube and X. Start free, no card required.",
   keywords: [
     "AI content creation platform",
     "AI image generator",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     url: "https://scenith.in/",
     siteName: "Scenith",
     title: "Scenith – AI Content Creation & Content Planner for your Social Posts.",
-    description: "Generate AI images with FLUX & Imagen 4, cinematic videos with Kling & Veo 3.1, and natural voiceovers. Then plan your next content cycle with Content Engine. 50 free credits monthly, no card required.",
+    description: "Generate AI images with FLUX & Nano Banana, cinematic videos with Kling & Seedance, and natural voiceovers. Then plan your next content cycle with Content Engine. Start free, no card required.",
     images: [
       {
         url: "https://scenith.in/images/og-image.jpg",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     site: "@scenith",
     creator: "@scenith",
     title: "Scenith – AI Content Creation Platform for Images, Videos & Voice",
-    description: "FLUX, Kling, Veo 3.1, Imagen 4 & more. 50 free credits/month. No card, no daily limits.",
+    description: "FLUX, Kling 4, Seedance, Nano Banana & more. Start free. No card, no daily limits.",
     images: ["https://scenith.in/images/twitter-image.jpg"],
   },
   alternates: {

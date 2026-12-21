@@ -39,6 +39,7 @@ interface TopupPack {
   name: string;
   planType: 'TOPUP_SMALL' | 'TOPUP_MEDIUM' | 'TOPUP_LARGE';
   credits: number;
+  voiceChars: number;
   price: number;
   originalPrice?: number;
   currency: string;
@@ -724,8 +725,8 @@ const FAQ = [
    CREDIT EXPLAINER DATA
 ───────────────────────────────────────────────────────────────────── */
 const CREDIT_USES = [
-  { icon: '🖼️', count: '8+ cr', unit: 'per image', label: 'AI Image' },
-  { icon: '🎬', count: '46+ cr', unit: 'per video', label: 'AI Video Generation' },
+  { icon: '🖼️', count: '5+ cr', unit: 'per image', label: 'AI Image' },
+  { icon: '🎬', count: '24+ cr', unit: 'per video', label: 'AI Video Generation' },
   { icon: '✂️', count: '10 cr', unit: 'per image', label: 'Background Removal' },
   { icon: '⚡', count: '10 cr', unit: 'per video', label: 'Speed Video' },
   { icon: '📝', count: '10 cr', unit: 'per file', label: 'AI Subtitles' },
@@ -733,13 +734,13 @@ const CREDIT_USES = [
 
 /* ─────────────────────────────────────────────────────────────────────
    USAGE MATH — "what you can create" per plan
-   Cheapest video: Wan 2.5 · 480p · 5s = 46 cr
-   Cheapest image: GPT Image 1.5 · draft · square = 8 cr
-   Every account also gets 50 free credits each month.
+   Cheapest video: H3 Max Turbo · 480P · 5s = 24 cr
+   Cheapest image: FLUX 3.1 (Fast) = 5 cr
+   Monthly free credits have been removed — plans grant exactly their own credits.
 ───────────────────────────────────────────────────────────────────── */
-const FREE_MONTHLY_CREDITS = 50;
-const CHEAPEST_VIDEO_CREDITS = 46;
-const CHEAPEST_IMAGE_CREDITS = 8;
+const FREE_MONTHLY_CREDITS = 0;
+const CHEAPEST_VIDEO_CREDITS = 24;
+const CHEAPEST_IMAGE_CREDITS = 5;
 const VOICE_CHARS_PER_MINUTE = 900; // ~150 words/min of narration
 
 const formatVoice = (chars: number) => {
@@ -1155,11 +1156,11 @@ export default function PricingPageClient() {
     const sym = isIndianUser ? '₹' : '$';
     const cur = isIndianUser ? 'INR' : 'USD';
     const p = isIndianUser
-      ? { spark: 50, micro: 150, starterPlus: 349, lite: 799, creator: 1749, studio: 3599 }
-      : { spark: 1,  micro: 3,   starterPlus: 5,   lite: 9,   creator: 19,   studio: 39 };
+      ? { spark: 99,   micro: 199,  starterPlus: 449,  lite: 999,   creator: 1999,  studio: 3999 }
+      : { spark: 1.99, micro: 2.99, starterPlus: 5.99, lite: 11.99, creator: 23.99, studio: 47.99 };
     const o = {
-      spark: isIndianUser ? 99 : 2,
-      micro: isIndianUser ? 200 : 4,
+      spark: Math.round(p.spark / 0.75),
+      micro: Math.round(p.micro / 0.75),
       starterPlus: Math.round(p.starterPlus / 0.75),
       lite: Math.round(p.lite / 0.75),
       creator: Math.round(p.creator / 0.75),
@@ -1172,31 +1173,31 @@ export default function PricingPageClient() {
         : { price, originalPrice, currency: cur, symbol: sym };
 
     return [
-      { name: 'Starter Forge', role: 'BASIC', price: 0, currency: 'FREE', credits: 50, ttsLimit: 600, tagline: 'Try every tool, no card required.', features: ['50 credits/mo (≈1 AI video or 6 images)', '600 voice chars/mo', '5 speed videos + 5 BG removals', '10 SVG downloads', '720p export with watermark'] },
-      { name: 'Spark', role: 'SPARK', ...priced(p.spark, o.spark), credits: 50, ttsLimit: 3000, tagline: 'Ignite your first AI creation.', features: ['3,000 voice chars', 'All tools unlocked', '1080p · No watermark', 'One-time purchase'] },
+      { name: 'Starter Forge', role: 'BASIC', price: 0, currency: 'FREE', credits: 0, ttsLimit: 600, tagline: 'Explore Scenith free — no card required.', features: ['600 voice chars/mo to try AI voice', '5 speed videos + 5 BG removals/mo', '10 SVG downloads', '720p export with watermark', 'Upgrade to unlock AI image & video'] },
+      { name: 'Spark', role: 'SPARK', ...priced(p.spark, o.spark), credits: 100, ttsLimit: 3000, tagline: 'Ignite your first AI creation.', features: ['3,000 voice chars', 'All tools unlocked', '1080p · No watermark', 'One-time purchase'] },
       { name: 'Starter Pack', role: 'MICRO', ...priced(p.micro, o.micro), credits: 200, ttsLimit: 10000, tagline: 'Dip your toes in — low commitment.', features: ['10,000 voice chars/mo', 'All tools unlocked', '1080p · No watermark', 'Topups available'] },
       { name: 'Starter Plus', role: 'STARTER_PLUS', ...priced(p.starterPlus, o.starterPlus), credits: 500, ttsLimit: 25000, tagline: 'More room to create every month.', features: ['25,000 voice chars/mo', 'All tools unlocked', '1080p · No watermark', 'Topups available'] },
       { name: 'Creator Lite', role: 'CREATOR_LITE', ...priced(p.lite, o.lite), credits: 1200, ttsLimit: 50000, tagline: 'Create with AI — and know what to post next.', features: ['🗓️ Content Engine — 25 planning days/mo', '50,000 voice chars/mo', 'All AI models unlocked', '1080p · No watermark', '30 speed videos · 100 BG removals', 'Unlimited SVGs · Topups available'] },
-      { name: 'Creator Spark', role: 'CREATOR', ...priced(p.creator, o.creator), credits: 2600, ttsLimit: 150000, popular: true, tagline: 'Everything you need to go pro.', features: ['🗓️ Content Engine — 60 planning days/mo', '150,000 voice chars/mo', 'All AI models · 1440p export', '60 speed videos · 500 BG removals', 'Unlimited SVGs · Priority support', 'Topups available'] },
-      { name: 'Creator Odyssey', role: 'STUDIO', ...priced(p.studio, o.studio), credits: 5500, ttsLimit: 300000, tagline: 'Unlimited power for serious creators.', features: ['🗓️ Content Engine — 90 planning days/mo', '300,000 voice chars/mo', 'All AI models · 4K export', 'Unlimited speed videos + BG removals', 'Fastest queue · Dedicated support', 'Topups available'] },
+      { name: 'Creator Spark', role: 'CREATOR', ...priced(p.creator, o.creator), credits: 2500, ttsLimit: 150000, popular: true, tagline: 'Everything you need to go pro.', features: ['🗓️ Content Engine — 60 planning days/mo', '150,000 voice chars/mo', 'All AI models · 1440p export', '60 speed videos · 500 BG removals', 'Unlimited SVGs · Priority support', 'Topups available'] },
+      { name: 'Creator Odyssey', role: 'STUDIO', ...priced(p.studio, o.studio), credits: 5200, ttsLimit: 300000, tagline: 'Unlimited power for serious creators.', features: ['🗓️ Content Engine — 90 planning days/mo', '300,000 voice chars/mo', 'All AI models · 4K export', 'Unlimited speed videos + BG removals', 'Fastest queue · Dedicated support', 'Topups available'] },
     ];
   };
 
   const getTopupPacks = (): TopupPack[] => {
     if (isIndianUser === null) return [
-      { name: 'Small Pack', planType: 'TOPUP_SMALL', credits: 500, price: 0, currency: 'LOADING', perCreditLabel: '—' },
-      { name: 'Medium Pack', planType: 'TOPUP_MEDIUM', credits: 1500, price: 0, currency: 'LOADING', perCreditLabel: '—', badge: '⭐ Best Value' },
-      { name: 'Large Pack', planType: 'TOPUP_LARGE', credits: 5000, price: 0, currency: 'LOADING', perCreditLabel: '—' },
+      { name: 'Small Pack', planType: 'TOPUP_SMALL', credits: 300, voiceChars: 10000, price: 0, currency: 'LOADING', perCreditLabel: '—' },
+      { name: 'Medium Pack', planType: 'TOPUP_MEDIUM', credits: 1000, voiceChars: 30000, price: 0, currency: 'LOADING', perCreditLabel: '—', badge: '⭐ Best Value' },
+      { name: 'Large Pack', planType: 'TOPUP_LARGE', credits: 3000, voiceChars: 100000, price: 0, currency: 'LOADING', perCreditLabel: '—' },
     ];
     const currency = isIndianUser ? 'INR' : 'USD';
     const symbol = isIndianUser ? '₹' : '$';
-    const prices = isIndianUser ? { small: 499, medium: 1199, large: 2999 } : { small: 5, medium: 12, large: 30 };
+    const prices = isIndianUser ? { small: 349, medium: 999, large: 2799 } : { small: 4.49, medium: 11.99, large: 32.99 };
     const originals = { small: Math.round(prices.small / 0.75), medium: Math.round(prices.medium / 0.75), large: Math.round(prices.large / 0.75) };
     const perCredit = (p: number, c: number) => isIndianUser ? `₹${(p / c).toFixed(2)}/cr` : `$${(p / c).toFixed(3)}/cr`;
     return [
-      { name: 'Small Pack', planType: 'TOPUP_SMALL', credits: 500, price: prices.small, originalPrice: originals.small, currency, symbol, perCreditLabel: perCredit(prices.small, 500) },
-      { name: 'Medium Pack', planType: 'TOPUP_MEDIUM', credits: 1500, price: prices.medium, originalPrice: originals.medium, currency, symbol, badge: '⭐ Best Value', perCreditLabel: perCredit(prices.medium, 1500) },
-      { name: 'Large Pack', planType: 'TOPUP_LARGE', credits: 5000, price: prices.large, originalPrice: originals.large, currency, symbol, perCreditLabel: perCredit(prices.large, 5000) },
+      { name: 'Small Pack', planType: 'TOPUP_SMALL', credits: 300, voiceChars: 10000, price: prices.small, originalPrice: originals.small, currency, symbol, perCreditLabel: perCredit(prices.small, 300) },
+      { name: 'Medium Pack', planType: 'TOPUP_MEDIUM', credits: 1000, voiceChars: 30000, price: prices.medium, originalPrice: originals.medium, currency, symbol, badge: '⭐ Best Value', perCreditLabel: perCredit(prices.medium, 1000) },
+      { name: 'Large Pack', planType: 'TOPUP_LARGE', credits: 3000, voiceChars: 100000, price: prices.large, originalPrice: originals.large, currency, symbol, perCreditLabel: perCredit(prices.large, 3000) },
     ];
   };
 
@@ -1459,33 +1460,40 @@ export default function PricingPageClient() {
                             const perDayLabel = plan.currency === 'INR' ? `₹${Math.round(perDay)}` : `$${perDay.toFixed(2)}`;
                             return (
                               <div className="v3-usage">
-                                <div className="v3-usage-credits">
-                                  <strong>{u.total.toLocaleString()}</strong> credits{plan.role === 'SPARK' ? '' : ' / mo'}
-                                  {u.bonus > 0 && (
-                                    <span className="v3-usage-bonus">{plan.credits.toLocaleString()} + {u.bonus} free</span>
-                                  )}
-                                </div>
-                                <div className="v3-usage-title">{plan.role === 'SPARK' ? 'You can create' : 'Every month you can create'}</div>
-                                <div className="v3-usage-grid">
-                                  <div className="v3-usage-stat">
-                                    <span className="v3-usage-num">{u.videos}</span>
-                                    <span className="v3-usage-lbl">🎬 AI videos</span>
-                                  </div>
-                                  <span className="v3-usage-or">or</span>
-                                  <div className="v3-usage-stat">
-                                    <span className="v3-usage-num">{u.images}</span>
-                                    <span className="v3-usage-lbl">🖼️ AI images</span>
-                                  </div>
-                                </div>
-                                <div className="v3-usage-voice">+ 🎙️ {u.voice} of AI voiceover</div>
-                                {isMonthlyPro && (
-                                  <div className="v3-usage-value">
-                                    Just {perDayLabel}/day{savePct > 0 ? ` · ${savePct}% less per credit than Spark` : ''}
-                                  </div>
+                                {u.total === 0 ? (
+                                  <>
+                                    <div className="v3-usage-credits"><strong>Free</strong> to explore</div>
+                                    <div className="v3-usage-voice">🎙️ {u.voice} of AI voiceover included</div>
+                                    <div className="v3-usage-note">AI image &amp; video generation needs a paid plan or a credit top-up.</div>
+                                  </>
+                                ) : (
+                                  <>
+                                    <div className="v3-usage-credits">
+                                      <strong>{u.total.toLocaleString()}</strong> credits{plan.role === 'SPARK' ? '' : ' / mo'}
+                                    </div>
+                                    <div className="v3-usage-title">{plan.role === 'SPARK' ? 'You can create' : 'Every month you can create'}</div>
+                                    <div className="v3-usage-grid">
+                                      <div className="v3-usage-stat">
+                                        <span className="v3-usage-num">{u.videos}</span>
+                                        <span className="v3-usage-lbl">🎬 AI videos</span>
+                                      </div>
+                                      <span className="v3-usage-or">or</span>
+                                      <div className="v3-usage-stat">
+                                        <span className="v3-usage-num">{u.images}</span>
+                                        <span className="v3-usage-lbl">🖼️ AI images</span>
+                                      </div>
+                                    </div>
+                                    <div className="v3-usage-voice">+ 🎙️ {u.voice} of AI voiceover</div>
+                                    {isMonthlyPro && (
+                                      <div className="v3-usage-value">
+                                        Just {perDayLabel}/day{savePct > 0 ? ` · ${savePct}% less per credit than Spark` : ''}
+                                      </div>
+                                    )}
+                                    <div className="v3-usage-note">
+                                      Up to — based on 5s H3 Max Turbo 480p videos (24 cr) and FLUX 3.1 images (5 cr). Premium models use more credits.
+                                    </div>
+                                  </>
                                 )}
-                                <div className="v3-usage-note">
-                                  Up to — based on 5s Wan 2.5 videos (46 cr) and GPT Image 1.5 drafts (8 cr). Premium models use more credits.
-                                </div>
                               </div>
                             );
                           })()}
@@ -1618,33 +1626,40 @@ export default function PricingPageClient() {
                             const perDayLabel = plan.currency === 'INR' ? `₹${Math.round(perDay)}` : `$${perDay.toFixed(2)}`;
                             return (
                               <div className="v3-usage">
-                                <div className="v3-usage-credits">
-                                  <strong>{u.total.toLocaleString()}</strong> credits{plan.role === 'SPARK' ? '' : ' / mo'}
-                                  {u.bonus > 0 && (
-                                    <span className="v3-usage-bonus">{plan.credits.toLocaleString()} + {u.bonus} free</span>
-                                  )}
-                                </div>
-                                <div className="v3-usage-title">{plan.role === 'SPARK' ? 'You can create' : 'Every month you can create'}</div>
-                                <div className="v3-usage-grid">
-                                  <div className="v3-usage-stat">
-                                    <span className="v3-usage-num">{u.videos}</span>
-                                    <span className="v3-usage-lbl">🎬 AI videos</span>
-                                  </div>
-                                  <span className="v3-usage-or">or</span>
-                                  <div className="v3-usage-stat">
-                                    <span className="v3-usage-num">{u.images}</span>
-                                    <span className="v3-usage-lbl">🖼️ AI images</span>
-                                  </div>
-                                </div>
-                                <div className="v3-usage-voice">+ 🎙️ {u.voice} of AI voiceover</div>
-                                {isMonthlyPro && (
-                                  <div className="v3-usage-value">
-                                    Just {perDayLabel}/day{savePct > 0 ? ` · ${savePct}% less per credit than Spark` : ''}
-                                  </div>
+                                {u.total === 0 ? (
+                                  <>
+                                    <div className="v3-usage-credits"><strong>Free</strong> to explore</div>
+                                    <div className="v3-usage-voice">🎙️ {u.voice} of AI voiceover included</div>
+                                    <div className="v3-usage-note">AI image &amp; video generation needs a paid plan or a credit top-up.</div>
+                                  </>
+                                ) : (
+                                  <>
+                                    <div className="v3-usage-credits">
+                                      <strong>{u.total.toLocaleString()}</strong> credits{plan.role === 'SPARK' ? '' : ' / mo'}
+                                    </div>
+                                    <div className="v3-usage-title">{plan.role === 'SPARK' ? 'You can create' : 'Every month you can create'}</div>
+                                    <div className="v3-usage-grid">
+                                      <div className="v3-usage-stat">
+                                        <span className="v3-usage-num">{u.videos}</span>
+                                        <span className="v3-usage-lbl">🎬 AI videos</span>
+                                      </div>
+                                      <span className="v3-usage-or">or</span>
+                                      <div className="v3-usage-stat">
+                                        <span className="v3-usage-num">{u.images}</span>
+                                        <span className="v3-usage-lbl">🖼️ AI images</span>
+                                      </div>
+                                    </div>
+                                    <div className="v3-usage-voice">+ 🎙️ {u.voice} of AI voiceover</div>
+                                    {isMonthlyPro && (
+                                      <div className="v3-usage-value">
+                                        Just {perDayLabel}/day{savePct > 0 ? ` · ${savePct}% less per credit than Spark` : ''}
+                                      </div>
+                                    )}
+                                    <div className="v3-usage-note">
+                                      Up to — based on 5s H3 Max Turbo 480p videos (24 cr) and FLUX 3.1 images (5 cr). Premium models use more credits.
+                                    </div>
+                                  </>
                                 )}
-                                <div className="v3-usage-note">
-                                  Up to — based on 5s Wan 2.5 videos (46 cr) and GPT Image 1.5 drafts (8 cr). Premium models use more credits.
-                                </div>
                               </div>
                             );
                           })()}
@@ -1686,7 +1701,7 @@ export default function PricingPageClient() {
           <div className="v3-topups-inner">
             <p className="v3-section-label" style={{ textAlign: 'center' }}>Need More Credits?</p>
             <h2 className="v3-section-title">One-time Credit Top-ups</h2>
-            <p className="v3-section-sub">Available to paid plan users. Add credits anytime — they're added to your pool instantly.</p>
+            <p className="v3-section-sub">Available to paid plan users. Every pack adds credits <strong>plus bonus AI voice characters</strong> — applied to your account instantly.</p>
             <div className="v3-topups-row">
               {topupPacks.map((pack, idx) => {
                 const locked = !isPaidUser && isLoggedIn;
@@ -1714,8 +1729,9 @@ export default function PricingPageClient() {
                     </div>
                     <ul className="v3-feats" style={{ marginTop: 14 }}>
                       <li className="v3-feat v3-feat-hl"><span className="v3-feat-ico v">✦</span><strong>{pack.credits.toLocaleString()} credits</strong> added instantly</li>
-                      <li className="v3-feat v3-feat-hl"><span className="v3-feat-ico v">✦</span>{pack.perCreditLabel === '—' ? 'Best per-credit rate' : `${pack.perCreditLabel} — best rate`}</li>
-                      <li className="v3-feat"><span className="v3-feat-ico y">✓</span>Works for voice, video, images & more</li>
+                      <li className="v3-feat v3-feat-hl"><span className="v3-feat-ico v">🎙️</span><strong>{pack.voiceChars.toLocaleString()} AI voice characters</strong> included</li>
+                      <li className="v3-feat"><span className="v3-feat-ico y">✓</span>{pack.perCreditLabel === '—' ? 'Best per-credit rate' : `${pack.perCreditLabel} — best rate`}</li>
+                      <li className="v3-feat"><span className="v3-feat-ico y">✓</span>Credits power video, images & editing tools</li>
                       <li className="v3-feat"><span className="v3-feat-ico y">✓</span>Extends credit expiry by 30 days</li>
                     </ul>
                     {locked ? (
@@ -1852,17 +1868,17 @@ export default function PricingPageClient() {
               </thead>
               <tbody>
                 {[
-                  ['Monthly Credits',          '50',    '50 + 50 free', '200 + 50 free', '500 + 50 free', '1,200 + 50 free', '2,600 + 50 free', '5,500 + 50 free'],
-                  ['🎬 AI videos (up to)',      '1',     '2',            '5',            '11',            '27',           '57',           '120'],
-                  ['🖼️ AI images (up to)',      '6',     '12',           '31',           '68',            '156',          '331',          '693'],
+                  ['Monthly Credits',          '0',     '100',          '200',          '500',          '1,200',        '2,500',        '5,200'],
+                  ['🎬 AI videos (up to)',      '0',     '4',            '8',            '20',            '50',           '104',          '216'],
+                  ['🖼️ AI images (up to)',      '0',     '20',           '40',           '100',           '240',          '500',          '1,040'],
                   ['🗓️ Content Engine',        '✗',     '✗',            '✗',            '✗',            '✓',            '✓',            '✓'],
                   ['Planning days / mo',       '—',     '—',            '—',            '—',            '25',           '60',           '90'],
                   ['Active plans at once',     '—',     '—',            '—',            '—',            '1',            '3',            '10'],
                   ['Platforms per plan',       '—',     '—',            '—',            '—',            '3',            '5',            'All 4'],
                   ['Voice Characters / mo',    '600',   '3,000',      '10,000',       '25,000',       '50,000',       '150,000',      '300,000'],
                   ['Chars per Request',        '200',   '500',          '700',          '700',          '700',          '4,000',        '6,000'],
-                  ['AI Video Generation',      '✓',     '✓ All models', '✓ All models', '✓ All models', '✓ All models', '✓ All models', '✓ All models'],
-                  ['AI Image Generation',      '✓',     '✓ All models', '✓ All models', '✓ All models', '✓ All models', '✓ All models', '✓ All models'],
+                  ['AI Video Generation',      '✗',     '✓ All models', '✓ All models', '✓ All models', '✓ All models', '✓ All models', '✓ All models'],
+                  ['AI Image Generation',      '✗',     '✓ All models', '✓ All models', '✓ All models', '✓ All models', '✓ All models', '✓ All models'],
                   ['Speed Videos / mo',        '5',     '10',           '10',           '10',           '30',           '60',           'Unlimited'],
                   ['Background Removals / mo', '5',     '20',           '20',           '20',           '100',          '500',          '1,500'],
                   ['SVG Downloads',            '10/mo', 'Unlimited',    'Unlimited',    'Unlimited',    'Unlimited',    'Unlimited',    'Unlimited'],
