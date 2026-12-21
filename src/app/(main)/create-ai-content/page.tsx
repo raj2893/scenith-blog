@@ -36,7 +36,7 @@ const structuredData = {
       "@type": "WebApplication",
       "@id": "https://scenith.in/create-ai-content#webapp",
       name: "Scenith AI Content Creator",
-      description: "Free AI-powered platform to generate voices, images, and videos from text. Supports GPT Image 2, Imagen 4, Kling, Veo 3.1, Wan 2.5, Google TTS, OpenAI TTS, and Azure Neural TTS.",
+      description: "AI-powered platform to generate voices, images, and videos from text. Supports Nano Banana, Seedream, FLUX, Kling, Wan, Seedance, Gemini Omni, Google TTS, OpenAI TTS, and Azure Neural TTS.",
       url: "https://scenith.in/create-ai-content",
       applicationCategory: "MultimediaApplication",
       operatingSystem: "Web Browser",
@@ -44,7 +44,7 @@ const structuredData = {
       offers: { "@type": "Offer", price: "0", priceCurrency: "INR", availability: "https://schema.org/InStock" },
       featureList: [
         "AI voice generation", "AI image generation", "AI video generation",
-        "40+ natural voices", "8 art styles", "6 image models", "11 video models",
+        "40+ natural voices", "8 art styles", "4 image models", "9 video models",
         "Commercial use rights", "No watermarks", "Instant download",
       ],
       author: { "@type": "Organization", "@id": "https://scenith.in/#organization", name: "Scenith" },
@@ -53,8 +53,8 @@ const structuredData = {
     {
       "@type": "FAQPage",
       mainEntity: [
-        { "@type": "Question", name: "Is Scenith AI Content Creator free?", acceptedAnswer: { "@type": "Answer", text: "Yes — you get 50 free credits on sign-up with no credit card required. Credits work across voice, image, and video generation." } },
-        { "@type": "Question", name: "What AI models are available?", acceptedAnswer: { "@type": "Answer", text: "For images: GPT Image 2, Imagen 4, FLUX 1.1 Pro, Grok Aurora, Nano Banana Pro, Stability AI Core. For video: Kling 2.6 Pro, Veo 3.1, Wan 2.5, Grok Imagine, Runway Gen-4.5, Hailuo, Luma Ray, Cosmos. For voice: Google TTS, OpenAI TTS, Azure Neural TTS." } },
+        { "@type": "Question", name: "Is Scenith AI Content Creator free?", acceptedAnswer: { "@type": "Answer", text: "Yes — sign-up is free with no credit card required. The free plan includes AI voice and core tools; AI image and video generation run on credits available on any paid plan or as a one-time top-up." } },
+        { "@type": "Question", name: "What AI models are available?", acceptedAnswer: { "@type": "Answer", text: "For images: Nano Banana 3, Nano Banana Pro, Seedream 5.5, FLUX 3.1. For video: Kling 4.0, Kling 3.0 Pro, Wan 3.0, Seedance 2.0, MiniMax H3 Max Turbo, Gemini Omni 1.2. For voice: Google TTS, OpenAI TTS, Azure Neural TTS." } },
         { "@type": "Question", name: "Can I use the content commercially?", acceptedAnswer: { "@type": "Answer", text: "All content generated on Scenith comes with full commercial rights. No attribution required." } },
         { "@type": "Question", name: "How fast is content generation?", acceptedAnswer: { "@type": "Answer", text: "Voice: ~3 seconds. Images: 10–30 seconds. Videos: 30–120 seconds depending on model and duration." } },
       ],

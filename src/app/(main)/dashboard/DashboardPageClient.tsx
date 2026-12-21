@@ -814,7 +814,7 @@ const DashboardPageClient: React.FC = () => {
                 {
                   icon: '🎤',
                   title: 'AI Voice Generation',
-                  description: 'Generate lifelike voiceovers in 20+ languages with 40+ natural voices. Perfect for narration, tutorials, and multilingual content. BASIC plan includes 5,000 characters/month.',
+                  description: 'Generate lifelike voiceovers in 20+ languages with 40+ natural voices. Perfect for narration, tutorials, and multilingual content. BASIC plan includes 600 characters/month.',
                   features: ['40+ AI voices', '20+ languages', 'Natural intonation', 'Commercial use rights']
                 },
                 {
@@ -1128,7 +1128,7 @@ const DashboardPageClient: React.FC = () => {
                 },
                 {
                   q: 'What\'s included in the free BASIC plan?',
-                  a: 'BASIC users get 15 projects, up to 60 FPS, all core editing features, AI voice generation (5,000 chars/month), subtitle creation, HD exports, and zero watermarks. It\'s perfect for YouTubers, social media creators, and anyone starting their content journey.'
+                  a: 'BASIC users get 15 projects, up to 60 FPS, all core editing features, AI voice generation (600 chars/month), subtitle creation, HD exports, and zero watermarks. It\'s perfect for YouTubers, social media creators, and anyone starting their content journey.'
                 },
                 {
                   q: 'Can I create videos for TikTok, Instagram Reels, and YouTube Shorts?',

@@ -4,7 +4,7 @@ import PricingPageClient from "./PricingPageClient";
 export const metadata: Metadata = {
   title: "Scenith Pricing — Plans for AI Creation & Content Planning",
   description:
-    "Scenith plans from ₹799/mo. Generate AI images, videos and voiceovers, and plan your content calendar with Content Engine. Free plan includes 50 credits every month, no card required.",
+    "Scenith plans from ₹99/mo. Generate AI images, videos and voiceovers, and plan your content calendar with Content Engine. Start free — AI voice and core tools, no card required.",
   keywords: [
     'scenith pricing',
     'pricing plans',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Scenith Pricing — Create with AI, Plan with Content Engine',
     description:
-      'Creator Lite ₹799, Creator Spark ₹1,749, Creator Odyssey ₹3,599. All AI models unlocked, no watermark, and Content Engine to plan what you post next. Start free with 50 credits a month.',
+      'Creator Lite ₹999, Creator Spark ₹1,999, Creator Odyssey ₹3,999. All AI models unlocked, no watermark, and Content Engine to plan what you post next. Start free — no card required.',
     images: ['/images/og-pricing.jpg'],
   },
 };

@@ -55,26 +55,26 @@ const PLAN_META: Record<string, {
   BASIC: {
     name: "Starter Forge", accent: "#6355dc",
     gradientFrom: "#667eea", gradientTo: "#764ba2",
-    next: "CREATOR_LITE", nextName: "Creator Lite", price: "$9/mo",
-    monthlyCredits: 50, maxQuality: "720p",
+    next: "CREATOR_LITE", nextName: "Creator Lite", price: "₹999/mo",
+    monthlyCredits: 0, maxQuality: "720p",
   },
   CREATOR_LITE: {
     name: "Creator Lite", accent: "#818cf8",
     gradientFrom: "#818cf8", gradientTo: "#6355dc",
-    next: "CREATOR", nextName: "Creator Spark", price: "₹499/mo",
-    monthlyCredits: 300, maxQuality: "1080p",
+    next: "CREATOR", nextName: "Creator Spark", price: "₹1,999/mo",
+    monthlyCredits: 1200, maxQuality: "1080p",
   },
   CREATOR: {
     name: "Creator Spark", accent: "#7c3aed",
     gradientFrom: "#a899f5", gradientTo: "#7c3aed",
-    next: "STUDIO", nextName: "Creator Odyssey", price: "₹999/mo",
-    monthlyCredits: 900, maxQuality: "1440p",
+    next: "STUDIO", nextName: "Creator Odyssey", price: "₹3,999/mo",
+    monthlyCredits: 2500, maxQuality: "1440p",
   },
   STUDIO: {
     name: "Creator Odyssey", accent: "#d97706",
     gradientFrom: "#f59e0b", gradientTo: "#d97706",
     next: null, nextName: null, price: null,
-    monthlyCredits: 2500, maxQuality: "4K",
+    monthlyCredits: 5200, maxQuality: "4K",
   },
   ADMIN: {
     name: "Admin", accent: "#059669",
@@ -86,7 +86,7 @@ const PLAN_META: Record<string, {
 
 const TOOLS = [
   { id: "voice",            icon: "🎙️", label: "AI Voice",             category: "AI",     desc: "Convert text to natural-sounding speech",            path: "/tools/ai-voice-generation",     availableOn: ["BASIC","CREATOR_LITE","CREATOR","STUDIO","ADMIN"], tip: "Create voiceovers for your videos, podcasts & more." },
-  { id: "image",            icon: "🎨", label: "AI Image Generation",   category: "AI",     desc: "Generate stunning images from text prompts",          path: "/tools/ai-image-generation",     availableOn: ["BASIC","CREATOR_LITE","CREATOR","STUDIO","ADMIN"], tip: "Generate professional images with AI — from $9/mo." },
+  { id: "image",            icon: "🎨", label: "AI Image Generation",   category: "AI",     desc: "Generate stunning images from text prompts",          path: "/tools/ai-image-generation",     availableOn: ["BASIC","CREATOR_LITE","CREATOR","STUDIO","ADMIN"], tip: "Generate professional images with AI — from ₹99/mo." },
   { id: "video",            icon: "🎬", label: "AI Video Generation",   category: "AI",     desc: "Create videos from text or images",                  path: "/tools/ai-video-generation",     availableOn: ["BASIC","CREATOR_LITE","CREATOR","STUDIO","ADMIN"], tip: "Bring ideas to life with AI-generated video." },
   { id: "bgRemoval",        icon: "✂️", label: "Background Removal",    category: "Image",  desc: "Remove backgrounds with AI precision",               path: "/tools/background-removal",      availableOn: ["BASIC","CREATOR_LITE","CREATOR","STUDIO","ADMIN"], tip: "Remove backgrounds from product photos instantly." },
   { id: "svgDownloads",     icon: "🔷", label: "SVG Library",           category: "Assets", desc: "Download premium vector icons & illustrations",      path: "svg-library",             availableOn: ["BASIC","CREATOR_LITE","CREATOR","STUDIO","ADMIN"], tip: "Access thousands of premium SVG icons & illustrations." },
@@ -184,9 +184,9 @@ function Skeleton({ w = "100%", h = 16 }: { w?: string | number; h?: number }) {
 ═══════════════════════════════════════════════════════ */
 function UpgradePopup({ plan, onClose }: { plan: string; onClose: () => void }) {
   const configs: Record<string, { emoji: string; headline: string; subtext: string; pills: string[]; btn: string }> = {
-    BASIC:        { emoji: "🚀", headline: "You're on the free plan",   subtext: "Get 300 credits/mo — use them for voice, images, video, BG removal & more for just $9/mo.", pills: ["300 credits/mo","AI Images & Video","No watermark","1080p export"],      btn: "Upgrade to Creator Lite →" },
-    CREATOR_LITE: { emoji: "⭐", headline: "Ready to level up?",        subtext: "Creator Spark triples your credits to 900/mo with 1440p export and priority support.",        pills: ["900 credits/mo","1440p export","Priority support","500 BG removals"],    btn: "Upgrade to Creator Spark →" },
-    CREATOR:      { emoji: "👑", headline: "Go limitless with Odyssey", subtext: "2,500 credits/mo, 4K export, unlimited BG removals and dedicated support.",                   pills: ["2,500 credits/mo","4K export","Unlimited BG removals","Dedicated support"], btn: "Upgrade to Creator Odyssey →" },
+    BASIC:        { emoji: "🚀", headline: "You're on the free plan",   subtext: "Get 1,200 credits/mo — use them for voice, images, video, BG removal & more from just ₹999/mo.", pills: ["1,200 credits/mo","AI Images & Video","No watermark","1080p export"],      btn: "Upgrade to Creator Lite →" },
+    CREATOR_LITE: { emoji: "⭐", headline: "Ready to level up?",        subtext: "Creator Spark lifts your credits to 2,500/mo with 1440p export and priority support.",        pills: ["2,500 credits/mo","1440p export","Priority support","500 BG removals"],    btn: "Upgrade to Creator Spark →" },
+    CREATOR:      { emoji: "👑", headline: "Go limitless with Odyssey", subtext: "5,200 credits/mo, 4K export, unlimited BG removals and dedicated support.",                   pills: ["5,200 credits/mo","4K export","Unlimited BG removals","Dedicated support"], btn: "Upgrade to Creator Odyssey →" },
   };
   const cfg = configs[plan];
   if (!cfg) return null;
@@ -658,7 +658,7 @@ export default function UsageDashboard() {
                   border: "1px solid rgba(255,255,255,0.3)", color: "#fff",
                   fontSize: 12, fontWeight: 700
                 }}>
-                  {creditLimit <= 0 ? "∞ credits" : `${formatNum(balance)} credits left`}
+                  {creditLimit < 0 ? "∞ credits" : `${formatNum(balance)} credits left`}
                 </span>
                 {planExpiry && days >= 0 && (
                   <span style={{ fontSize: 12.5, color: "rgba(255,255,255,0.8)" }}>
@@ -704,13 +704,13 @@ export default function UsageDashboard() {
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
                         <div>
                           <div style={{ fontSize: 48, fontWeight: 900, fontFamily: "'Cabinet Grotesk',sans-serif", color: sevColor(creditPct, accentColor), letterSpacing: "-0.05em", lineHeight: 1 }}>
-                            {creditLimit <= 0 ? "∞" : formatNum(balance)}
+                            {creditLimit < 0 ? "∞" : formatNum(balance)}
                           </div>
                           <div style={{ fontSize: 12, color: "#9ca3af", marginTop: 4 }}>
-                            {creditLimit <= 0 ? "Unlimited credits" : `of ${formatNum(creditLimit)} monthly credits`}
+                            {creditLimit < 0 ? "Unlimited credits" : `of ${formatNum(creditLimit)} monthly credits`}
                           </div>
                         </div>
-                        <RingGauge pct={creditLimit <= 0 ? 10 : creditPct} color={accentColor} size={56} stroke={5} />
+                        <RingGauge pct={creditLimit < 0 ? 10 : creditPct} color={accentColor} size={56} stroke={5} />
                       </div>
                       {creditLimit > 0 && (
                         <>
@@ -873,7 +873,7 @@ export default function UsageDashboard() {
               <div className="ud-grid2" style={{ marginBottom: 24 }}>
                 {[
                   { label: "Credits Used (Month)", icon: "📉", value: usageSummary ? formatNum(usageSummary.monthlyCreditsUsed) : "—", color: "#ef4444" },
-                  { label: "Credits Remaining",    icon: "💎", value: creditLimit <= 0 ? "∞" : formatNum(balance),                   color: accentColor },
+                  { label: "Credits Remaining",    icon: "💎", value: creditLimit < 0 ? "∞" : formatNum(balance),                   color: accentColor },
                   { label: "Used Today",           icon: "⚡", value: `${usageSummary?.dailyCreditsUsed ?? 0}`,                       color: "#10b981" },
                   { label: "Lifetime Spent",       icon: "📊", value: formatNum(usageSummary?.totalSpent ?? 0),                       color: "#f59e0b" },
                 ].map((s, i) => (
@@ -958,7 +958,7 @@ export default function UsageDashboard() {
                       )}
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                         {[
-                          creditLimit <= 0 ? "Unlimited credits" : `${formatNum(creditLimit)} credits/mo`,
+                          creditLimit < 0 ? "Unlimited credits" : `${formatNum(creditLimit)} credits/mo`,
                           meta.maxQuality + " max export",
                           currentPlan !== "BASIC" ? "All AI tools included" : "Core tools only",
                           "Commercial use included",
@@ -974,11 +974,11 @@ export default function UsageDashboard() {
                       </div>
                       {loading ? <Skeleton w={60} h={44} /> : (
                         <div style={{ fontSize: 44, fontWeight: 900, fontFamily: "'Cabinet Grotesk',sans-serif", color: "#ffffff", letterSpacing: "-0.05em" }}>
-                          {creditLimit <= 0 ? "∞" : formatNum(balance)}
+                          {creditLimit < 0 ? "∞" : formatNum(balance)}
                         </div>
                       )}
                       <div style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", marginBottom: 12 }}>
-                        {creditLimit <= 0 ? "unlimited" : `of ${formatNum(creditLimit)}`}
+                        {creditLimit < 0 ? "unlimited" : `of ${formatNum(creditLimit)}`}
                       </div>
                       {creditLimit > 0 && (
                         <div style={{ marginBottom: 14, width: 120 }}>
@@ -1084,7 +1084,7 @@ export default function UsageDashboard() {
                         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
                           <span style={{ fontSize: 13, color: "#6b7280" }}>Total used</span>
                           <span style={{ fontSize: 13, fontWeight: 700, color: "#374151" }}>
-                            {usageSummary ? `${formatNum(usageSummary.monthlyCreditsUsed)} / ${creditLimit <= 0 ? "∞" : formatNum(creditLimit)}` : "—"}
+                            {usageSummary ? `${formatNum(usageSummary.monthlyCreditsUsed)} / ${creditLimit < 0 ? "∞" : formatNum(creditLimit)}` : "—"}
                           </span>
                         </div>
                         {creditLimit > 0 && usageSummary && <Bar used={usageSummary.monthlyCreditsUsed} limit={creditLimit} color={accentColor} />}

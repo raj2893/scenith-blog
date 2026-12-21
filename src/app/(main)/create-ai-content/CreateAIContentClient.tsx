@@ -138,141 +138,70 @@ const IMAGE_MODEL_CONFIG: Record<
     flatPrice: boolean;
   }
 > = {
-  GPT_IMAGE_1_MINI: {
+  // Google-direct (Gemini). Resolution drives credits; aspect ratio is free.
+  NANO_BANANA_3: {
     flatPrice: false,
     supportsImg2Img: true,
     sizes: [
-      { value: "square",    label: "Square (1:1)",    icon: "⬛" },
-      { value: "portrait",  label: "Portrait (9:16)", icon: "📱" },
-      { value: "landscape", label: "Landscape (16:9)", icon: "🖥️" },
-    ],
-    qualities: [
-      { value: "draft",    label: "Draft",    creditsExtra: 0 },
-      { value: "standard", label: "Standard", creditsExtra: 0 },
-    ],
-  },
-  GPT_IMAGE_1_MEDIUM: {
-    flatPrice: false,
-    supportsImg2Img: true,
-    sizes: [
-      { value: "square",    label: "Square (1:1)",    icon: "⬛" },
-      { value: "portrait",  label: "Portrait (9:16)", icon: "📱" },
-      { value: "landscape", label: "Landscape (16:9)", icon: "🖥️" },
-    ],
-    qualities: [
-      { value: "draft",    label: "Draft",    creditsExtra: 0 },
-      { value: "standard", label: "Standard", creditsExtra: 0 },
-      { value: "premium",  label: "Premium",  creditsExtra: 0 },
-    ],
-  },
-  GPT_IMAGE_1_5: {
-  flatPrice: false,
-  supportsImg2Img: true,
-  sizes: [
-    { value: "square",    label: "Square (1:1)",    icon: "⬛" },
-    { value: "portrait",  label: "Portrait (9:16)", icon: "📱" },
-    { value: "landscape", label: "Landscape (16:9)", icon: "🖥️" },
-  ],
-  qualities: [
-    { value: "draft",    label: "Draft",    creditsExtra: 0 },
-    { value: "standard", label: "Standard", creditsExtra: 0 },
-  ],
-},
-  GPT_IMAGE_2: {
-    flatPrice: false,
-    supportsImg2Img: true,
-    sizes: [
-      { value: "square", label: "Square (1:1)", icon: "⬛" },
-      { value: "portrait", label: "Portrait (9:16)", icon: "📱" },
-      { value: "landscape", label: "Landscape (16:9)", icon: "🖥️" },
-    ],
-    qualities: [
-      { value: "draft", label: "Draft", creditsExtra: 0 },
-      { value: "standard", label: "Standard", creditsExtra: 0 },
-    ],
-  },
-  IMAGEN_4_FAST: {
-    flatPrice: true,
-    supportsImg2Img: false,
-    sizes: [
-      { value: "square", label: "Square (1:1)", icon: "⬛" },
-      { value: "landscape", label: "Landscape (16:9)", icon: "🖥️" },
-      { value: "portrait", label: "Portrait (9:16)", icon: "📱" },
-      { value: "standard", label: "Standard (4:3)", icon: "📺" },
-      { value: "tall", label: "Tall (3:4)", icon: "📄" },
-    ],
-    qualities: [{ value: "standard", label: "Fast Mode", creditsExtra: 0 }],
-  },
-  IMAGEN_4_STANDARD: {
-    flatPrice: true,
-    supportsImg2Img: false,
-    sizes: [
-      { value: "square", label: "Square (1:1)", icon: "⬛" },
-      { value: "landscape", label: "Landscape (16:9)", icon: "🖥️" },
-      { value: "portrait", label: "Portrait (9:16)", icon: "📱" },
-      { value: "standard", label: "Standard (4:3)", icon: "📺" },
-      { value: "tall", label: "Tall (3:4)", icon: "📄" },
-    ],
-    qualities: [{ value: "standard", label: "Full Quality", creditsExtra: 0 }],
-  },
-  FLUX_1_1_PRO: {
-    flatPrice: true,
-    supportsImg2Img: false,
-    sizes: [{ value: "square", label: "Square (1:1)", icon: "⬛" }],
-    qualities: [{ value: "standard", label: "Photorealism", creditsExtra: 0 }],
-  },
-  STABILITY_AI_CORE: {
-    flatPrice: true,
-    supportsImg2Img: true,
-    sizes: [
-      { value: "square",    label: "Square (1:1)",    icon: "⬛" },
+      { value: "square",    label: "Square (1:1)",     icon: "⬛" },
       { value: "landscape", label: "Landscape (16:9)", icon: "🖥️" },
       { value: "portrait",  label: "Portrait (9:16)",  icon: "📱" },
       { value: "wide",      label: "Wide (3:2)",       icon: "🌄" },
       { value: "tall",      label: "Tall (2:3)",       icon: "📄" },
     ],
-    qualities: [{ value: "standard", label: "SDXL Art", creditsExtra: 0 }],
+    qualities: [
+      { value: "1k", label: "1K", creditsExtra: 0 },
+      { value: "2k", label: "2K", creditsExtra: 0 },
+      { value: "4k", label: "4K", creditsExtra: 0 },
+      { value: "8k", label: "8K", creditsExtra: 0 },
+    ],
   },
   NANO_BANANA_PRO: {
-    flatPrice: false,  // cost varies by resolution (2K vs 4K), not AR
+    flatPrice: false,
     supportsImg2Img: true,
     sizes: [
-      { value: "square",    label: "Square (1:1)",    icon: "⬛" },
+      { value: "square",    label: "Square (1:1)",     icon: "⬛" },
       { value: "landscape", label: "Landscape (16:9)", icon: "🖥️" },
       { value: "portrait",  label: "Portrait (9:16)",  icon: "📱" },
       { value: "wide",      label: "Wide (3:2)",       icon: "🌄" },
       { value: "tall",      label: "Tall (2:3)",       icon: "📄" },
     ],
     qualities: [
-      { value: "standard", label: "2K Premium", creditsExtra: 0 },
-      { value: "4k",       label: "4K Ultra",   creditsExtra: 0 },
+      { value: "2k", label: "2K Premium", creditsExtra: 0 },
+      { value: "4k", label: "4K Ultra",   creditsExtra: 0 },
     ],
   },
-  GROK_AURORA: {
-    flatPrice: true,
+  // fal.ai Seedream — aspect ratio not wired server-side, so square only.
+  SEEDREAM_5_5: {
+    flatPrice: false,
     supportsImg2Img: true,
     sizes: [
       { value: "square", label: "Square (1:1)", icon: "⬛" },
-      { value: "landscape", label: "Landscape (16:9)", icon: "🖥️" },
-      { value: "portrait", label: "Portrait (9:16)", icon: "📱" },
     ],
     qualities: [
-      { value: "standard", label: "2K Photorealism", creditsExtra: 0 },
+      { value: "1k", label: "1K", creditsExtra: 0 },
+      { value: "2k", label: "2K", creditsExtra: 0 },
+      { value: "4k", label: "4K", creditsExtra: 0 },
+    ],
+  },
+  // Black Forest Labs FLUX 3.1 (Fast) — flat price, single resolution.
+  FLUX_3_1_FAST: {
+    flatPrice: true,
+    supportsImg2Img: false,
+    sizes: [
+      { value: "square", label: "Square (1:1)", icon: "⬛" },
+    ],
+    qualities: [
+      { value: "1k", label: "Fast", creditsExtra: 0 },
     ],
   },
 };
 const MODEL_LOGOS: Record<string, string> = {
   // Image models
-  GPT_IMAGE_1_MINI:     "https://cdn.scenith.in/brand-logos/Chatgpt%20logo.webp",
-  GPT_IMAGE_1_MEDIUM:   "https://cdn.scenith.in/brand-logos/Chatgpt%20logo.webp",
-  GPT_IMAGE_1_5:        "https://cdn.scenith.in/brand-logos/Chatgpt%20logo.webp",
-  GPT_IMAGE_2:          "https://cdn.scenith.in/brand-logos/Chatgpt%20logo.webp",
-  IMAGEN_4_FAST:        "https://cdn.scenith.in/brand-logos/Google%20Logo.webp",
-  IMAGEN_4_STANDARD:    "https://cdn.scenith.in/brand-logos/Google%20Logo.webp",
-  FLUX_1_1_PRO:         "https://cdn.scenith.in/brand-logos/Flux%20logo.png",
-  STABILITY_AI_CORE:    "https://cdn.scenith.in/brand-logos/Stability%20logo.png",
-  GROK_AURORA:          "https://cdn.scenith.in/brand-logos/Grok.png",
+  NANO_BANANA_3:        "https://cdn.scenith.in/brand-logos/Google%20Logo.webp",
   NANO_BANANA_PRO:      "https://cdn.scenith.in/brand-logos/Google%20Logo.webp",
+  FLUX_3_1_FAST:        "https://cdn.scenith.in/brand-logos/Flux%20logo.png",
+  // Seedream 5.5 (ByteDance / fal) has no brand-logo asset yet.
   // Video models — keys match exact API IDs
   WAN_2_5:              "https://cdn.scenith.in/brand-logos/WanNew%20ai%20logo.png",
   KLING_2_5_TURBO:      "https://cdn.scenith.in/brand-logos/Kling%20logo.webp",
@@ -321,36 +250,23 @@ const getImageCreditCost = (
   size: string,
   quality: string
 ): number => {
-  const nonSquare = size === "portrait" || size === "landscape";
-  const q = quality || "standard";
+  const q = (quality || "2k").toLowerCase();
   switch (modelId) {
-    case "GPT_IMAGE_1_MINI":
-      if (q === "draft") return 10;
-      return nonSquare ? 14 : 15;
-    case "GPT_IMAGE_1_MEDIUM":
-      if (q === "draft") return 10;
-      if (q === "premium") return nonSquare ? 47 : 32;
-      return nonSquare ? 12 : 15;
-    case "GPT_IMAGE_2":
-      if (q === "draft") return nonSquare ? 12 : 8;
-      return nonSquare ? 35 : 24;  // standard
-    case "GPT_IMAGE_1_5":
-      if (q === "draft") return nonSquare ? 10 : 8;
-      return nonSquare ? 12 : 8;
+    case "NANO_BANANA_3":
+      if (q === "1k") return 7;
+      if (q === "4k") return 22;
+      if (q === "8k") return 64;
+      return 10;                      // 2k
     case "NANO_BANANA_PRO":
-      return q === "4k" ? 46 : 26;
-    case "IMAGEN_4_FAST":
-      return 10;
-    case "IMAGEN_4_STANDARD":
-      return 15;
-    case "FLUX_1_1_PRO":
-      return 15;
-    case "STABILITY_AI_CORE":
-      return 15;
-    case "GROK_AURORA":
-      return 14;
+      return q === "4k" ? 46 : 26;    // 1k / 2k = 26
+    case "SEEDREAM_5_5":
+      if (q === "4k") return 23;
+      if (q === "1k" || q === "1.5k") return 6;
+      return 10;                      // 2k
+    case "FLUX_3_1_FAST":
+      return 5;                       // flat
     default:
-      return 15;
+      return 5;
   }
 };
 const VIDEO_ASPECT_RATIOS = [
@@ -772,9 +688,9 @@ const CreateAIContentClient: React.FC = () => {
 
   // ─────────────────── IMAGE STATE ────────────────────────────────────────
   const [imageUsage, setImageUsage] = useState<ImageUsage | null>(null);
-  const [selectedImageModel, setSelectedImageModel] = useState("STABILITY_AI_CORE");
+  const [selectedImageModel, setSelectedImageModel] = useState("NANO_BANANA_3");
   const [imageSize, setImageSize] = useState("square");
-  const [imageQuality, setImageQuality] = useState("standard");
+  const [imageQuality, setImageQuality] = useState("2k");
   /*const [imageStyle, setImageStyle] = useState("realistic");*/
   const [isGeneratingImage, setIsGeneratingImage] = useState(false);
   const [generatedImages, setGeneratedImages] = useState<GeneratedImage[]>([]);
@@ -1291,13 +1207,8 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
     }
     const planType = imageUsageRef.current?.planType ?? imageUsage?.planType ?? "FREE";
     const currentlyFreeUser = planType === "FREE";
-    // Locked model → already handled by button (routes to /pricing), but safety net here too
-    if (currentlyFreeUser && selectedImageModel !== "STABILITY_AI_CORE" && !skipUpgradeCheck) {
-      window.location.href = "/pricing";
-      return;
-    }
-    // Free user using Stability — show upgrade nudge (unless they dismissed it)
-    if (currentlyFreeUser && selectedImageModel === "STABILITY_AI_CORE" && !skipUpgradeCheck) {
+    // Free plan has no image credits — every model needs a paid plan or top-up.
+    if (currentlyFreeUser && !skipUpgradeCheck) {
       setShowImageUpgradeModal(true);
       return;
     }
@@ -1331,7 +1242,7 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
         formData.append('model', selectedImageModel);
         formData.append('size', imageSize);
         formData.append('quality', imageQuality);
-        formData.append('resolution', '2k');
+        formData.append('resolution', imageQuality);
         formData.append('image', inputImageFile);
         res = await fetch(`${API_BASE_URL}/api/sole-image-gen/generate-async`, {
           method: 'POST',
@@ -1351,7 +1262,7 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
             model: selectedImageModel,
             size: imageSize,
             quality: imageQuality,
-            resolution: "2k",
+            resolution: imageQuality,
           }),
         });
       }
@@ -1424,7 +1335,7 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
           formData.append('model', selectedImageModel);
           formData.append('size', imageSize);
           formData.append('quality', imageQuality);
-          formData.append('resolution', '2k');
+          formData.append('resolution', imageQuality);
           formData.append('image', slideFile);
           res = await fetch(`${API_BASE_URL}/api/sole-image-gen/generate-async`, {
             method: 'POST',
@@ -1435,7 +1346,7 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
           res = await fetch(`${API_BASE_URL}/api/sole-image-gen/generate-async`, {
             method: "POST",
             headers: { "Content-Type": "application/json", Authorization: `Bearer ${localStorage.getItem("token")}` },
-            body: JSON.stringify({ prompt: enhancedPrompt, negativePrompt: "blurry, low quality, distorted", model: selectedImageModel, size: imageSize, quality: imageQuality, resolution: "2k" }),
+            body: JSON.stringify({ prompt: enhancedPrompt, negativePrompt: "blurry, low quality, distorted", model: selectedImageModel, size: imageSize, quality: imageQuality, resolution: imageQuality }),
           });
         }
 
@@ -1679,29 +1590,17 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
   const isFreeUser = !isLoggedIn || !imageUsage || imageUsage.planType === "FREE";
 
   const ALL_IMAGE_MODELS_FREE = [
-    { id: "STABILITY_AI_CORE",  displayName: "Stability Core" },
-    { id: "IMAGEN_4_FAST",      displayName: "Imagen 4 Fast 🔒" },
-    { id: "IMAGEN_4_STANDARD",  displayName: "Imagen 4 🔒" },
-    { id: "NANO_BANANA_PRO",    displayName: "Nano Banana 🔒" },
-    { id: "GPT_IMAGE_1_MINI",   displayName: "GPT Mini 🔒" },
-    { id: "GPT_IMAGE_1_MEDIUM", displayName: "GPT Image 1 🔒" },
-    { id: "GPT_IMAGE_1_5",      displayName: "GPT Image 1.5 🔒" },
-    { id: "GPT_IMAGE_2",        displayName: "GPT Image 2 🔒" },
-    { id: "GROK_AURORA",        displayName: "Grok Aurora 🔒" },
-    { id: "FLUX_1_1_PRO",       displayName: "FLUX 1.1 Pro 🔒" },
+    { id: "NANO_BANANA_3",   displayName: "Nano Banana 3 🔒" },
+    { id: "NANO_BANANA_PRO", displayName: "Nano Banana Pro 🔒" },
+    { id: "SEEDREAM_5_5",    displayName: "Seedream 5.5 🔒" },
+    { id: "FLUX_3_1_FAST",   displayName: "FLUX 3.1 🔒" },
   ];
 
   const ALL_IMAGE_MODELS_PAID = [
-    { id: "STABILITY_AI_CORE",  displayName: "Stability Core" },
-    { id: "IMAGEN_4_FAST",      displayName: "Imagen 4 Fast" },
-    { id: "IMAGEN_4_STANDARD",  displayName: "Imagen 4" },
-    { id: "NANO_BANANA_PRO",    displayName: "Nano Banana ✨" },
-    { id: "GPT_IMAGE_1_MINI",   displayName: "GPT Mini" },
-    { id: "GPT_IMAGE_1_MEDIUM", displayName: "GPT Image 1" },
-    { id: "GPT_IMAGE_1_5",      displayName: "GPT Image 1.5" },
-    { id: "GPT_IMAGE_2",        displayName: "GPT Image 2 ⚡" },
-    { id: "GROK_AURORA",        displayName: "Grok Aurora ⚡" },
-    { id: "FLUX_1_1_PRO",       displayName: "FLUX 1.1 Pro" },
+    { id: "NANO_BANANA_3",   displayName: "Nano Banana 3" },
+    { id: "NANO_BANANA_PRO", displayName: "Nano Banana Pro ✨" },
+    { id: "SEEDREAM_5_5",    displayName: "Seedream 5.5" },
+    { id: "FLUX_3_1_FAST",   displayName: "FLUX 3.1 ⚡" },
   ];
 
   const planType = imageUsage?.planType ?? "FREE";
@@ -2552,9 +2451,14 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
                 <CustomDropdown
                   value={selectedImageModel}
                   onChange={(val) => {
+                    const cfg = IMAGE_MODEL_CONFIG[val.toUpperCase().replace(/-/g, "_")];
                     setSelectedImageModel(val);
-                    setImageSize("square");
-                    setImageQuality("standard");
+                    setImageSize(cfg?.sizes?.[0]?.value ?? "square");
+                    setImageQuality(
+                      cfg?.qualities?.some((q) => q.value === "2k")
+                        ? "2k"
+                        : cfg?.qualities?.[0]?.value ?? "1k"
+                    );
                   }}
                   options={availableImageModels.map((m) => ({
                     value: m.id,
@@ -2798,8 +2702,8 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
                   onClick={() => {
                     const currentlyFree = !imageUsageRef.current && !imageUsage || 
                       (imageUsageRef.current?.planType ?? imageUsage?.planType ?? "FREE") === "FREE";
-                    if (currentlyFree && selectedImageModel !== "STABILITY_AI_CORE") {
-                      window.location.href = "/pricing";
+                    if (currentlyFree) {
+                      setShowImageUpgradeModal(true);
                       return;
                     }
                     handleGenerateImage(false);
@@ -2808,8 +2712,8 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
                   {isGeneratingImage ? (<><span className="cac-btn-spinner" />Generating…</>) : (
                     (() => {
                       const currentlyFree = (imageUsageRef.current?.planType ?? imageUsage?.planType ?? "FREE") === "FREE";
-                      return currentlyFree && selectedImageModel !== "STABILITY_AI_CORE"
-                        ? "🔒 Unlock This Model →"
+                      return currentlyFree
+                        ? "🔒 Unlock AI Images →"
                         : "🖼️ Generate Image";
                     })()
                   )}
@@ -3382,12 +3286,12 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
                   textAlign: 'left',
                 }}>
                   <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--cac-accent)', marginBottom: 6 }}>
-                    ✨ Start with Spark — from just ₹50/$1
+                    ✨ Start with Spark — from just ₹99/$1.99
                   </div>
                   <div style={{ fontSize: 11.5, color: 'var(--cac-text-2)', lineHeight: 1.6 }}>
-                    You already have <strong style={{ color: 'var(--cac-text)' }}>50 free credits</strong>. The Spark plan adds 50 more —
-                    giving you <strong style={{ color: 'var(--cac-text)' }}>100 credits total</strong> and enough to generate
-                    <strong style={{ color: 'var(--cac-accent)' }}> 2 AI videos</strong> instantly.
+                    The <strong style={{ color: 'var(--cac-text)' }}>Spark plan</strong> gives you
+                    <strong style={{ color: 'var(--cac-text)' }}> 100 credits</strong> — enough to generate
+                    <strong style={{ color: 'var(--cac-accent)' }}> 4 AI videos</strong> instantly.
                   </div>
                 </div>
               </div>
@@ -3466,18 +3370,17 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
                 </h2>
                 <p style={{ fontSize: 12.5, color: 'var(--cac-muted)', lineHeight: 1.6, margin: 0 }}>
                   You've got access to <strong style={{ color: 'var(--cac-accent)' }}>better models</strong> — upgrade at just{' '}
-                  <strong style={{ color: 'var(--cac-accent)' }}>₹50 / $1</strong> and generate with GPT, Imagen 4, Nano Banana &amp; more.
+                  <strong style={{ color: 'var(--cac-accent)' }}>₹99 / $1.99</strong> and generate with Nano Banana, Seedream, FLUX &amp; more.
                 </p>
               </div>
 
               {/* Model pills */}
               <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 18 }}>
                 {[
-                  { key: 'GPT_IMAGE_2', label: 'GPT Image 2' },
-                  { key: 'IMAGEN_4_STANDARD', label: 'Imagen 4' },
-                  { key: 'NANO_BANANA_PRO', label: 'Nano Banana ✨' },
-                  { key: 'GROK_AURORA', label: 'Grok Aurora' },
-                  { key: 'FLUX_1_1_PRO', label: 'FLUX Pro' },
+                  { key: 'NANO_BANANA_3', label: 'Nano Banana 3' },
+                  { key: 'NANO_BANANA_PRO', label: 'Nano Banana Pro ✨' },
+                  { key: 'SEEDREAM_5_5', label: 'Seedream 5.5' },
+                  { key: 'FLUX_3_1_FAST', label: 'FLUX 3.1' },
                 ].map(m => (
                   <div key={m.key} style={{
                     display: 'flex', alignItems: 'center', gap: 4,

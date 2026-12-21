@@ -52,7 +52,7 @@ const Navbar: React.FC<NavbarProps> = ({ pageType, scrollToSection }) => {
   const [loginSuccess, setLoginSuccess] = useState<string>('');
   const [navbarLoginTriggered, setNavbarLoginTriggered] = useState(false);
   const [isUtilitiesDropdownOpen, setIsUtilitiesDropdownOpen] = useState(false);
-  const [credits, setCredits] = useState<number>(50);
+  const [credits, setCredits] = useState<number>(0);
   const [isCreditsDropdownOpen, setIsCreditsDropdownOpen] = useState(false);
   const [isAdminUser, setIsAdminUser] = useState(false);
   const googleCallbackRef = React.useRef<((resp: any) => void) | null>(null);
@@ -73,19 +73,19 @@ const Navbar: React.FC<NavbarProps> = ({ pageType, scrollToSection }) => {
             picture: response.data.picture || null,
           });
           setIsLoggedIn(true);
-          setCredits(response.data.creditBalance ?? 50);
+          setCredits(response.data.creditBalance ?? 0);
           setIsAdminUser(response.data.role === 'ADMIN');
         } catch (error) {
           localStorage.removeItem('token');
           localStorage.removeItem('userProfile');
           setIsLoggedIn(false);
           setUserProfile(null);
-          setCredits(50);
+          setCredits(0);
         }
       } else {
         setIsLoggedIn(false);
         setUserProfile(null);
-        setCredits(50);
+        setCredits(0);
       }
     };
   
@@ -452,8 +452,8 @@ const Navbar: React.FC<NavbarProps> = ({ pageType, scrollToSection }) => {
                         </div>
                       ) : (() => {
                         const isHuge = credits > 500;
-                        const images = isHuge ? '99+' : String(Math.floor(credits / 10));
-                        const videos = Math.floor(credits / 46);
+                        const images = isHuge ? '99+' : String(Math.floor(credits / 5));
+                        const videos = Math.floor(credits / 24);
                         const voiceStr = isHuge ? '99+' : `${Math.min(Math.floor(credits * 100 / 200), 999)}m`;
                         return (
                           <>
@@ -473,7 +473,7 @@ const Navbar: React.FC<NavbarProps> = ({ pageType, scrollToSection }) => {
                             </div>
                             {!isHuge && credits <= 50 && (
                               <div style={{ fontSize: 10, color: '#7c3aed', fontWeight: 600, textAlign: 'center', background: 'rgba(124,58,237,0.06)', borderRadius: 6, padding: '3px 6px' }}>
-                                🔥 Low — upgrade for 300 cr/mo
+                                🔥 Low — upgrade for 1,200 cr/mo
                               </div>
                             )}
                           </>

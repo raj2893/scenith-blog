@@ -434,7 +434,7 @@ const toolsShowcase: ToolShowcase[] = [
     id: 'ai-video',
     title: 'AI Video Generator',
     icon: FaPlay,  // or import FaFilm from 'react-icons/fa'
-    description: 'Generate cinematic videos from text or images. Powered by Kling, Veo 3.1, and Wan 2.5.',
+    description: 'Generate cinematic videos from text or images. Powered by Kling, Seedance, and Wan.',
     link: '/create-ai-content',
     color: '#f06cbe',
     badge: 'New',
@@ -598,32 +598,32 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
   const pricingPlans = useMemo(() => [
     {
       name: 'Creator Lite',
-      price: isIndianUser === true ? '₹799' : '$9',
-      credits: '1,000 credits / mo',
+      price: isIndianUser === true ? '₹999' : '$11.99',
+      credits: '1,200 credits / mo',
       cta: 'Get Lite →',
       ctaLink: '/pricing',
       highlight: false,
-      perks: ['~66 AI images', 'Voice generation', 'All PDF tools', 'No watermarks'],
+      perks: ['~240 AI images', 'Voice generation', 'All PDF tools', 'No watermarks'],
       color: '#667eea'
     },
     {
       name: 'Creator Spark',
-      price: isIndianUser === true ? '₹1749' : '$19',
-      credits: '2000 credits / mo',
+      price: isIndianUser === true ? '₹1999' : '$23.99',
+      credits: '2,500 credits / mo',
       cta: 'Get Spark →',
       ctaLink: '/pricing',
       highlight: true,
-      perks: ['~450 AI images', '~14 Kling 5s videos', '150K voice chars', 'Priority support'],
+      perks: ['~500 AI images', '~16 Kling 5s videos', '150K voice chars', 'Priority support'],
       color: '#a899f5'
     },
     {
       name: 'Creator Odyssey',
-      price: isIndianUser ? '₹3599' : '$39',
-      credits: '2,500 credits / mo',
+      price: isIndianUser ? '₹3999' : '$47.99',
+      credits: '5,200 credits / mo',
       cta: 'Get Odyssey →',
       ctaLink: '/pricing',
       highlight: false,
-      perks: ['~1,250 AI images', '~39 Kling 5s videos', '400K voice chars', '4K export'],
+      perks: ['~1,040 AI images', '~35 Kling 5s videos', '300K voice chars', '4K export'],
       color: '#f59e0b'
     },
   ], [isIndianUser]);
@@ -723,7 +723,7 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
               </div>
               <div className="hero-feature-item">
                 <FaCheckCircle className="check-icon" />
-                <span>Free Credits Monthly</span>
+                <span>Free AI Voice &amp; Tools</span>
               </div>
             </div>
 
@@ -745,7 +745,7 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
             </div>
 
             <p className="hero-no-credit">
-              50 free credits every month · Use on any tool
+              Start free — AI voice &amp; core tools, no card needed
             </p>
           </div>
         </section>
@@ -882,8 +882,8 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
               gap: '16px', marginBottom: '36px'
             }}>
               {[
-                { icon: '🖼️', action: '1 AI Image',         cost: '2–14 credits', model: 'FLUX, GPT Image, Imagen 4', color: '#a899f5' },
-                { icon: '🎬', action: '5s AI Video',          cost: '46–186 credits', model: 'Wan 2.5, Kling, Veo 3.1', color: '#f06cbe' },
+                { icon: '🖼️', action: '1 AI Image',         cost: '5–26 credits', model: 'FLUX, Nano Banana, Seedream', color: '#a899f5' },
+                { icon: '🎬', action: '5s AI Video',          cost: 'from 24 credits', model: 'H3 Turbo, Wan, Kling, Seedance', color: '#f06cbe' },
                 { icon: '🎙️', action: '100 Voice chars',     cost: '1 credit',     model: 'Any of 40+ voices',        color: '#4facfe' },
                 { icon: '✂️', action: 'Background Removal',  cost: '10 credits',   model: 'AI precision',             color: '#00f2fe' },
                 { icon: '⚡', action: 'Video Speed Change',  cost: '10 credits',   model: 'Any video',                color: '#fdcb6e' },
@@ -921,12 +921,12 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
               borderRadius: '16px', padding: '20px 28px'
             }}>
               <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: '2rem', fontWeight: 900, color: '#a899f5' }}>50</div>
-                <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>Free credits/mo<br/>on Basic plan</div>
+                <div style={{ fontSize: '2rem', fontWeight: 900, color: '#a899f5' }}>600</div>
+                <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>Free voice chars/mo<br/>on Basic plan</div>
               </div>
               <div style={{ width: '1px', height: '50px', background: 'rgba(102,126,234,0.15)' }} />
               <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: '2rem', fontWeight: 900, color: '#f06cbe' }}>300–2500</div>
+                <div style={{ fontSize: '2rem', fontWeight: 900, color: '#f06cbe' }}>100–5,200</div>
                 <div style={{ fontSize: '0.8rem', color: '#718096', fontWeight: 600 }}>Credits/mo<br/>on paid plans</div>
               </div>
               <div style={{ width: '1px', height: '50px', background: 'rgba(102,126,234,0.15)' }} />
@@ -979,8 +979,8 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
               {
                 step: '03',
                 title: 'Generate in seconds',
-                desc: 'Scenith uses Kling 2.6, Veo 3.1, FLUX 1.1 Pro, Imagen 4, and Amazon Polly-level voice models — the same AI used by professional studios. Your content is ready in seconds, not hours.',
-                tags: ['Kling 2.6', 'Veo 3.1', 'FLUX 1.1', 'Imagen 4'],
+                desc: 'Scenith uses Kling 4.0, Seedance 2.0, FLUX 3.1, Nano Banana, and Amazon Polly-level voice models — the same AI used by professional studios. Your content is ready in seconds, not hours.',
+                tags: ['Kling 4.0', 'Seedance 2.0', 'FLUX 3.1', 'Nano Banana'],
                 color: '#4facfe',
               },
               {
@@ -1121,7 +1121,7 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
               Industry-Leading AI Models
             </h2>
             <p style={{ fontSize: '1.1rem', color: '#4a5568', maxWidth: '580px', margin: '0 auto' }}>
-              The same models used by professional studios — now accessible with free credits.
+              The same models used by professional studios — now accessible to every creator.
             </p>
           </div>
           
@@ -1137,11 +1137,10 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
                 AI Image Models
               </h3>
               {[
-                { name: 'FLUX 1.1 Pro',     cost: '7 credits', tier: 'Spark' },
-                { name: 'GPT Image 1',      cost: '2–12 cr',   tier: 'Spark+' },
-                { name: 'Imagen 4 Fast',    cost: '3 credits', tier: 'Spark' },
-                { name: 'Imagen 4 Standard',cost: '7 credits', tier: 'Odyssey' },
-                { name: 'Grok Aurora',      cost: '14 credits',tier: 'Odyssey' },
+                { name: 'Nano Banana 3',    cost: 'from 7 cr',  tier: 'All plans' },
+                { name: 'Nano Banana Pro',  cost: 'from 26 cr', tier: 'All plans' },
+                { name: 'Seedream 5.5',     cost: 'from 6 cr',  tier: 'All plans' },
+                { name: 'FLUX 3.1',         cost: 'from 5 cr',  tier: 'All plans' },
               ].map((m) => (
                 <div key={m.name} style={{
                   display: 'flex', justifyContent: 'space-between', alignItems: 'center',
@@ -1169,11 +1168,11 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
                 AI Video Models
               </h3>
               {[
-                { name: 'Wan 2.5',          cost: 'from 46 cr', note: '480p–1080p' },
-                { name: 'Kling 2.5 Turbo',  cost: 'from 64 cr', note: '1080p cinematic' },
-                { name: 'Kling 2.6 Pro',    cost: 'from 64 cr', note: 'Native audio' },
-                { name: 'Veo 3.1 Fast',     cost: 'from 92 cr', note: "Google's model" },
-                { name: 'Veo 3.1',          cost: 'from 186 cr',note: 'Flagship quality' },
+                { name: 'MiniMax H3 Max Turbo', cost: 'from 24 cr',  note: '480p–1080p · audio' },
+                { name: 'Wan 3.0',              cost: 'from 47 cr',  note: '480p–1080p' },
+                { name: 'Gemini Omni 1.2',      cost: 'from 26 cr',  note: 'Native audio' },
+                { name: 'Seedance 2.0',         cost: 'from 68 cr',  note: 'Cinematic + audio' },
+                { name: 'Kling 4.0',            cost: 'from 148 cr', note: 'Up to 4K' },
               ].map((m) => (
                 <div key={m.name} style={{
                   display: 'flex', justifyContent: 'space-between', alignItems: 'center',
@@ -1234,10 +1233,10 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
               fontSize: '1rem', fontWeight: 700, textDecoration: 'none',
               boxShadow: '0 4px 20px rgba(102,126,234,0.4)'
             }}>
-              🚀 Try All Models Free
+              🚀 Get Started Free
             </Link>
             <p style={{ marginTop: '12px', fontSize: '0.85rem', color: '#718096' }}>
-              50 free credits on signup · No card required
+              Free AI voice + core tools · No card required
             </p>
           </div>
         </section>  
@@ -1415,15 +1414,15 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
               </h3>
               <p style={{ color: '#4a5568', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '18px' }}>
                 Generate cinematic short-form videos from a text prompt — no camera, no filming, no editing skills needed.
-                Choose from Kling 2.6, Veo 3.1, or Wan 2.5 based on your content style and budget.
+                Choose from Kling 4.0, Seedance 2.0, or Wan 3.0 based on your content style and budget.
                 Post daily without burning out.
               </p>
               <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 22px' }}>
                 {[
                   'Text-to-video in under 2 minutes',
-                  'Multiple AI models — Kling, Veo, Wan',
+                  'Multiple AI models — Kling, Seedance, Wan',
                   'Instagram Reels, YouTube Shorts, TikTok ready',
-                  '50 free credits monthly — no card needed',
+                  'Free AI voice & core tools — no card needed',
                 ].map(p => (
                   <li key={p} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '8px', fontSize: '0.88rem', color: '#4a5568' }}>
                     <span style={{ color: '#f06cbe', fontWeight: 700, marginTop: '2px', flexShrink: 0 }}>✓</span>{p}
@@ -1749,8 +1748,8 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
               <tbody>
                 {[
                   { feature: 'AI Voice Generation', scenith: '✅ 40+ voices', elevenlabs: '✅ 30+ voices', canva: '❌ None', adobe: '❌ None' },
-                  { feature: 'AI Image Generation', scenith: '✅ FLUX, Imagen 4, GPT Image', elevenlabs: '❌ None', canva: '✅ Limited', adobe: '✅ Firefly only' },
-                  { feature: 'AI Video Generation', scenith: '✅ Kling, Veo 3.1, Wan 2.5', elevenlabs: '❌ None', canva: '⚠️ Basic only', adobe: '❌ None' },
+                  { feature: 'AI Image Generation', scenith: '✅ FLUX, Nano Banana, Seedream', elevenlabs: '❌ None', canva: '✅ Limited', adobe: '✅ Firefly only' },
+                  { feature: 'AI Video Generation', scenith: '✅ Kling, Seedance, Wan', elevenlabs: '❌ None', canva: '⚠️ Basic only', adobe: '❌ None' },
                   { feature: 'Background Remover', scenith: '✅ Included free', elevenlabs: '❌ None', canva: '⚠️ Pro only', adobe: '⚠️ Paid plan' },
                   { feature: 'PDF Tools', scenith: '✅ 9 tools free', elevenlabs: '❌ None', canva: '❌ None', adobe: '⚠️ $239/year' },
                   { feature: 'Auto Subtitles', scenith: '✅ Included', elevenlabs: '❌ None', canva: '⚠️ Limited', adobe: '⚠️ Premiere only' },
@@ -1858,11 +1857,11 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
             {[
               {
                 q: 'Is Scenith a free AI voice generator?',
-                a: 'Yes — Scenith offers a permanently free plan with 50 credits every month, no credit card required. You can use those credits across any tool including the AI voice generator, which supports 40+ natural voices in 20+ languages. Free users get clean downloads with zero watermarks.',
+                a: 'Yes — Scenith has a permanently free plan with no credit card required. It includes 600 AI voice characters every month plus core tools, and the AI voice generator supports 40+ natural voices in 20+ languages with zero watermarks. AI image and video generation run on credits, available on any paid plan or as a one-time top-up.',
               },
               {
                 q: 'Can I use Scenith to create faceless YouTube videos?',
-                a: 'Absolutely. Scenith is built specifically for faceless content creators. You can generate AI voiceovers for narration, create AI videos using Kling or Veo 3.1 from text prompts, design thumbnails in the image editor, and add auto-generated subtitles — all without showing your face or recording your own voice.',
+                a: 'Absolutely. Scenith is built specifically for faceless content creators. You can generate AI voiceovers for narration, create AI videos using Kling 4.0, Wan 3.0 or Seedance 2.0 from text prompts, design thumbnails in the image editor, and add auto-generated subtitles — all without showing your face or recording your own voice.',
               },
               {
                 q: 'What is the best free AI voice generator for Hindi content?',
@@ -1870,11 +1869,11 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
               },
               {
                 q: 'How does Scenith compare to ElevenLabs?',
-                a: 'ElevenLabs specializes only in voice generation and starts at $5/month with limited characters. Scenith includes AI voice generation plus AI image generation, AI video generation (Kling, Veo 3.1, Wan 2.5), background removal, subtitle generation, PDF tools, and an SVG icon library — all starting free. If you need a full content creation suite rather than voice only, Scenith replaces 5+ separate subscriptions.',
+                a: 'ElevenLabs specializes only in voice generation and starts at $5/month with limited characters. Scenith includes AI voice generation plus AI image generation, AI video generation (Kling, Seedance, Wan), background removal, subtitle generation, PDF tools, and an SVG icon library — all starting free. If you need a full content creation suite rather than voice only, Scenith replaces 5+ separate subscriptions.',
               },
               {
                 q: 'Which AI video generator is best for Instagram Reels and YouTube Shorts?',
-                a: 'Scenith gives you access to multiple models so you can choose based on your needs: Wan 2.5 is the most affordable for standard clips, Kling 2.6 Pro delivers cinematic 1080p quality with native audio, and Veo 3.1 from Google produces the most realistic footage for high-quality content. All are accessible from one dashboard with a shared credit balance.',
+                a: 'Scenith gives you access to multiple models so you can choose based on your needs: MiniMax H3 Max Turbo is the most affordable for standard clips, Kling 4.0 delivers cinematic quality up to 4K, and Gemini Omni and Seedance 2.0 add native audio for high-quality content. All are accessible from one dashboard with a shared credit balance.',
               },
               {
                 q: 'Does Scenith add watermarks to free content?',
@@ -1923,7 +1922,7 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
             {[
               {
                 q: 'Is Scenith really 100% free to use?',
-                a: 'Yes! Scenith offers a completely free BASIC plan with AI Voice Generation (5,000 characters/month across 40+ voices), Image Editor, Subtitle Generator, Background Remover, and access to SVG icons. Best part? Zero watermarks on all your content, forever. Upgrade to CREATOR or STUDIO only if you need unlimited projects, higher character limits, or commercial usage rights.'
+                a: 'Yes! Scenith offers a completely free BASIC plan with AI Voice Generation (600 characters/month across 40+ voices), Image Editor, Subtitle Generator, Background Remover, and access to SVG icons. Best part? Zero watermarks on all your content, forever. Upgrade to CREATOR or STUDIO only if you need unlimited projects, higher character limits, or commercial usage rights.'
               },
               {
                 q: 'How many AI voices does Scenith provide?',

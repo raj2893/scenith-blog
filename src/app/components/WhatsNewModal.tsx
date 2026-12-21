@@ -216,11 +216,11 @@ export default function WhatsNewModal() {
                   <div className="wn-unlock">
                     <div className="wn-unlock__row">
                       <strong>Creator Lite</strong>
-                      <span className="wn-unlock__price">₹799<em>/mo</em></span>
+                      <span className="wn-unlock__price">₹999<em>/mo</em></span>
                     </div>
                     <ul className="wn-unlock__list">
                       <li><FiCheck size={12} /> 25 planning days every month</li>
-                      <li><FiCheck size={12} /> 1,000 credits + 50,000 voice characters</li>
+                      <li><FiCheck size={12} /> 1,200 credits + 50,000 voice characters</li>
                       <li><FiCheck size={12} /> Every AI model unlocked, no watermark</li>
                     </ul>
                   </div>
@@ -265,7 +265,7 @@ export default function WhatsNewModal() {
                     href="/pricing?src=ce_tour&plan=creator_lite"
                     onClick={() => trackNew("content_engine_upgrade_click", { step: 4, plan: "CREATOR_LITE" })}
                   >
-                    Unlock for ₹799/mo →
+                    Unlock for ₹999/mo →
                   </a>
                   <button className="wn-later" onClick={() => close("later")}>Maybe later</button>
                 </>

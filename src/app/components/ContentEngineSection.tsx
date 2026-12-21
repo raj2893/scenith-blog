@@ -137,7 +137,7 @@ export default function ContentEngineSection() {
       {/* ── CTA ── */}
       <div className="ces-cta">
         <h3>Plan your next 25 days.</h3>
-        <p>Content Engine is included from Creator Lite — ₹799/mo, alongside everything you already get.</p>
+        <p>Content Engine is included from Creator Lite — ₹999/mo, alongside everything you already get.</p>
         <div className="ces-cta__row">
           <Link href={newHref("homepage_section")} className="ces-btn ces-btn--primary" onClick={cta("homepage_section")}>
             Try Content Engine →

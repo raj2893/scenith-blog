@@ -15,8 +15,8 @@ export const TIPS = {
     title: "What's a credit?",
     body: "One shared wallet across voice, image and video. Each generation deducts a different amount depending on the model and settings you pick.",
     points: [
-      "🖼️ Image — 8 to 47 credits",
-      "🎬 Video — 46 to 186 credits (5s clip)",
+      "🖼️ Image — 5 to 26 credits",
+      "🎬 Video — from 24 credits (5s clip)",
       "🎙️ Voice — uses your character allowance, not credits",
     ],
   },
@@ -31,10 +31,10 @@ export const TIPS = {
     title: "Which model should I pick?",
     body: "Each model has its own strengths and its own credit cost — shown next to the name.",
     points: [
-      "Imagen 4 — best all-rounder, reliable faces",
-      "GPT Image 2 — best at text inside images",
+      "Nano Banana 3 — best all-rounder, reliable faces",
       "Nano Banana Pro — sharpest detail, highest cost",
-      "FLUX Pro — strong on style and composition",
+      "Seedream 5.5 — strong on style and composition",
+      "FLUX 3.1 — cheapest, great for fast drafts",
     ],
   },
   imageSize: {
@@ -71,10 +71,10 @@ export const TIPS = {
     title: "Which video model?",
     body: "Cost shown on the chip updates live as you change duration, resolution and audio.",
     points: [
-      "Wan 2.5 — cheapest starting point (46cr)",
-      "Kling 3.0 Pro — best motion and realism",
-      "Veo 3.1 — highest quality, native audio, priciest",
-      "Grok Imagine — audio always included",
+      "MiniMax H3 Max Turbo — cheapest starting point (24cr)",
+      "Kling 4.0 — best motion and realism, up to 4K",
+      "Gemini Omni 1.2 — native audio, premium quality",
+      "Seedance 2.0 — cinematic, audio included",
     ],
   },
   videoResolution: {

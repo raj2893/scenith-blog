@@ -246,7 +246,7 @@ function Hub({
         </a>
         <p style={{ fontSize: 11.5, color: "#a0a0c0", marginTop: 11 }}>
           Included with Creator Lite (25 planning days), Creator Spark (60) and
-          Creator Odyssey (90) — from ₹799/mo.
+          Creator Odyssey (90) — from ₹999/mo.
         </p>
       </div>
     );
