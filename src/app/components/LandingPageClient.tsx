@@ -169,7 +169,7 @@ const homepageStructuredData = {
           "name": "Is Scenith really 100% free to use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! Scenith offers a completely free BASIC plan with AI Voice Generation (3,500 characters/month), unlimited Image Editor access, Subtitle Generator, Background Remover, PDF Tools, and access to our SVG Icon Library. Best part? Zero watermarks on all your content, forever. You only upgrade to CREATOR ($19/month) or STUDIO ($49/month) if you need unlimited projects, higher character limits (60,000-150,000/month), commercial usage rights, or priority support."
+            "text": "Yes! Scenith offers a completely free BASIC plan with AI Voice Generation (600 characters/month across 40+ voices), Image Editor, Subtitle Generator, Background Remover, PDF Tools, and access to our SVG Icon Library. Best part? Zero watermarks on all your content, forever. Upgrade to CREATOR or STUDIO only if you need unlimited projects, higher character limits, commercial usage rights, or priority support."
           }
         },
         {
@@ -350,7 +350,7 @@ function PricingPopup({ onClose }: { onClose: () => void }) {
           color: 'rgba(255,255,255,0.5)', fontSize: '0.88rem', margin: '0 0 6px', lineHeight: 1.6,
         }}>
           All-in-one alternative to expensive tools{' '}
-          <span style={{ color: '#a78bfa', fontWeight: 700 }}>$9/mo</span>
+          <span style={{ color: '#a78bfa', fontWeight: 700 }}>₹999/mo</span>
         </p>
 
         {/* Emotional Line */}
