@@ -202,14 +202,22 @@ const MODEL_LOGOS: Record<string, string> = {
   NANO_BANANA_PRO:      "https://cdn.scenith.in/brand-logos/Google%20Logo.webp",
   FLUX_3_1_FAST:        "https://cdn.scenith.in/brand-logos/Flux%20logo.png",
   // Seedream 5.5 (ByteDance / fal) has no brand-logo asset yet.
-  // Video models — keys match exact API IDs
+  // Video models — ACTIVE (keys match exact API IDs from VideoGenModel.name())
+  H3_MAX_TURBO:         "https://cdn.scenith.in/brand-logos/Hailuo%20Logo.jpg",   // MiniMax = Hailuo
+  WAN_3_0:              "https://cdn.scenith.in/brand-logos/WanNew%20ai%20logo.png",
+  GEMINI_OMNI_1_2:      "https://cdn.scenith.in/brand-logos/Google%20Logo.webp",
+  KLING_3_0_PRO:        "https://cdn.scenith.in/brand-logos/Kling%20logo.webp",
+  KLING_4_0:            "https://cdn.scenith.in/brand-logos/Kling%20logo.webp",
+  KLING_AVATAR_STD:     "https://cdn.scenith.in/brand-logos/Kling%20logo.webp",
+  KLING_AVATAR_PRO:     "https://cdn.scenith.in/brand-logos/Kling%20logo.webp",
+  // SEEDANCE_2_FAST / SEEDANCE_2_MINI (ByteDance Seedance) — no brand-logo asset yet
+  // Video models — RETIRED (kept so old history rows still show a logo)
   WAN_2_5:              "https://cdn.scenith.in/brand-logos/WanNew%20ai%20logo.png",
   KLING_2_5_TURBO:      "https://cdn.scenith.in/brand-logos/Kling%20logo.webp",
   KLING_2_6_PRO:        "https://cdn.scenith.in/brand-logos/Kling%20logo.webp",
   VEO_3_1_FAST:         "https://cdn.scenith.in/brand-logos/Google%20Logo.webp",
   VEO_3_1:              "https://cdn.scenith.in/brand-logos/Google%20Logo.webp",
   GROK_IMAGINE:         "https://cdn.scenith.in/brand-logos/Grok.png",
-  KLING_3_0_PRO:        "https://cdn.scenith.in/brand-logos/Kling%20logo.webp",
   RUNWAY_GEN_4_5:       "https://cdn.scenith.in/brand-logos/Runway%20Logo.png",
   HAILUO_02_PRO:        "https://cdn.scenith.in/brand-logos/Hailuo%20Logo.jpg",
   LUMA_RAY_3_1:         "https://cdn.scenith.in/brand-logos/Luma%20Ray%20Logo.png",
@@ -292,104 +300,59 @@ const VIDEO_RESOLUTION_OPTIONS: Record<string, { value: string; label: string; i
   ],
 };
 
+// Logged-out preview only. Logged-in users get the live list + exact credit
+// matrix from GET /api/video-gen/models. `cr` here is a representative "from"
+// cost (5s at the model's cheapest resolution) matching VideoGenModel pricing.
 const STATIC_VIDEO_MODELS = [
-  { id: "WAN_2_5",           name: "Wan 2.5",             cr: 46,  supportsAudio: false },
-  { id: "KLING_2_5_TURBO",   name: "Kling 2.5 Turbo",     cr: 64,  supportsAudio: false },
-  { id: "KLING_2_6_PRO",     name: "Kling 2.6 Pro",       cr: 64,  supportsAudio: true  },
-  { id: "KLING_3_0_PRO",     name: "Kling 3.0 Pro",       cr: 105, supportsAudio: true  },
-  { id: "VEO_3_1_FAST",      name: "Veo 3.1 Fast",        cr: 92,  supportsAudio: true  },
-  { id: "VEO_3_1",           name: "Veo 3.1",             cr: 186, supportsAudio: true  },
-  { id: "GROK_IMAGINE",      name: "Grok Imagine 🎵",     cr: 47,  supportsAudio: true  },
-  { id: "RUNWAY_GEN_4_5",    name: "Runway Gen-4.5",      cr: 116, supportsAudio: true  },
-  { id: "HAILUO_02_PRO",     name: "Hailuo 02 Pro",       cr: 90,  supportsAudio: false },
-  { id: "LUMA_RAY_3_1",      name: "Luma Ray 3.1",        cr: 76,  supportsAudio: false },
-  { id: "COSMOS_PREDICT_2_5",name: "Cosmos Predict 2.5",  cr: 48,  supportsAudio: false },
+  { id: "H3_MAX_TURBO",    name: "MiniMax H3 Max Turbo", cr: 24,  supportsAudio: false },
+  { id: "GEMINI_OMNI_1_2", name: "Gemini Omni 1.2",      cr: 26,  supportsAudio: false },
+  { id: "WAN_3_0",         name: "Wan 3.0",              cr: 47,  supportsAudio: true  },
+  { id: "SEEDANCE_2_MINI", name: "Seedance 2.0 Mini",    cr: 68,  supportsAudio: true  },
+  { id: "SEEDANCE_2_FAST", name: "Seedance 2.0 Fast",    cr: 102, supportsAudio: true  },
+  { id: "KLING_3_0_PRO",   name: "Kling 3.0 Pro",        cr: 106, supportsAudio: true  },
+  { id: "KLING_4_0",       name: "Kling 4.0",            cr: 148, supportsAudio: false },
 ];
 
 /**
- * Mirrors VideoGenModel.calculateCredits() from backend.
- * Used to show live credit cost in the UI before submitting.
+ * Mirrors VideoGenModel.calculateCredits() from the backend (active fal.ai models).
+ *   credits = ceil(seconds × ratePerSecondUsd × 188)   (1 credit = ₹0.50, $1 = ₹94)
+ * Shows the live cost in the UI before submitting; the backend re-computes and is
+ * the source of truth. Only Kling 3.0 Pro changes price with audio.
+ * NOTE: Seedance reference-to-video is ×0.6 server-side; this shows the full price.
  */
+const CREDITS_PER_USD = 188;
 const calcVideoCredits = (
   modelId: string,
   durationSeconds: number,
   audioOn: boolean,
   resolution: string
 ): number => {
-  const res = resolution?.toLowerCase() || "480p";
+  const res = resolution?.toLowerCase() || "";
   const id = modelId?.toUpperCase() || "";
+  const credits = (ratePerSec: number) => Math.ceil(durationSeconds * ratePerSec * CREDITS_PER_USD);
 
-  // Wan 2.5 — resolution-based pricing, no audio
-  if (id.includes("WAN")) {
-    const base5s = res === "480p" ? 46 : res === "720p" ? 92 : 138;
-    return durationSeconds > 5 ? base5s * 2 : base5s;
+  switch (id) {
+    case "H3_MAX_TURBO":     // 480p $0.025 · 768p $0.04 · 1080p $0.08
+      return credits(res === "480p" ? 0.025 : res === "1080p" ? 0.08 : 0.04);
+    case "WAN_3_0":          // 480p $0.05 · 720p $0.10 · 1080p $0.20
+      return credits(res === "480p" ? 0.05 : res === "1080p" ? 0.20 : 0.10);
+    case "GEMINI_OMNI_1_2":  // 360p $0.0273 · 720p $0.0819 · 1080p $0.1229 · 4K $0.2457
+      return credits(res === "360p" ? 0.0273 : res === "1080p" ? 0.1229 : res === "4k" ? 0.2457 : 0.0819);
+    case "KLING_3_0_PRO":    // 1080p only; audio toggles price
+      return credits(audioOn ? 0.168 : 0.112);
+    case "KLING_4_0":        // 720p $0.157 · 1080p $0.235 · 4K $0.549
+      return credits(res === "720p" ? 0.157 : res === "4k" ? 0.549 : 0.235);
+    case "SEEDANCE_2_FAST":  // 480p $0.1076 · 720p $0.2419
+      return credits(res === "480p" ? 0.1076 : 0.2419);
+    case "SEEDANCE_2_MINI":  // 480p $0.0721 · 720p $0.1547
+      return credits(res === "480p" ? 0.0721 : 0.1547);
+    case "KLING_AVATAR_STD": // billed per second of input audio
+      return credits(0.0562);
+    case "KLING_AVATAR_PRO":
+      return credits(0.115);
+    default:
+      return credits(0.10); // unknown model — conservative estimate
   }
-
-  // Kling 2.5 Turbo — flat rate, no audio
-  if (id === "KLING_2_5_TURBO") {
-    return durationSeconds > 5 ? 130 : 64;
-  }
-
-  // Kling 2.6 Pro — audio doubles cost
-  if (id === "KLING_2_6_PRO") {
-    const base5s = audioOn ? 130 : 64;
-    return durationSeconds > 5 ? base5s * 2 : base5s;
-  }
-
-  // Kling 3.0 Pro — $0.112/sec (audio off) | $0.168/sec (audio on), 3–15s
-  if (id === "KLING_3_0_PRO") {
-    const ratePerSec = audioOn ? 0.168 : 0.112;
-    return Math.ceil(durationSeconds * ratePerSec * 94 / 0.50);
-  }
-
-  // Veo 3.1 Fast — 4s/8s normal, 20s/30s extend-video
-  if (id === "VEO_3_1_FAST") {
-    if (durationSeconds <= 4)  return audioOn ?  138 :  92;
-    if (durationSeconds <= 8)  return audioOn ?  278 : 186;
-    if (durationSeconds <= 20) return audioOn ?  630 : 420;
-    return                            audioOn ?  834 : 556;
-  }
-
-  // Veo 3.1 — 4s/8s normal, 20s/30s extend-video
-  if (id === "VEO_3_1") {
-    if (durationSeconds <= 4)  return audioOn ?  370 :  186;
-    if (durationSeconds <= 8)  return audioOn ?  740 :  370;
-    if (durationSeconds <= 20) return audioOn ? 1680 :  840;
-    return                            audioOn ? 2224 : 1112;
-  }
-
-  // Grok Imagine — audio always on, resolution-based
-  if (id === "GROK_IMAGINE") {
-    const base5s = res === "720p" ? 66 : 47;
-    return durationSeconds > 5 ? base5s * 2 : base5s;
-  }
-  // Runway Gen-4.5 — 5s off=116, 5s on=172, 10s off=232, 10s on=344
-  if (id === "RUNWAY_GEN_4_5") {
-    if (durationSeconds <= 5) return audioOn ? 172 : 116;
-    return audioOn ? 344 : 232;
-  }
-  // Hailuo 02 Pro — flat $0.08/sec, no audio toggle. 6s=90cr, 10s=150cr.
-  if (id === "HAILUO_02_PRO") {
-    return durationSeconds <= 6 ? 90 : 150;
-  }
-
-  // Luma Ray 3.1 — fal supports 5s and 9s ONLY (10s is invalid)
-  // 720p: $0.08/s flat, audio included. 1080p: $0.19/s off | $0.38/s on.
-  if (id === "LUMA_RAY_3_1") {
-    if (res === "1080p") {
-      const ratePerSec = audioOn ? 0.38 : 0.19;
-      return Math.ceil(durationSeconds * ratePerSec * 94 / 0.50);
-    }
-    // 720p — audio included, flat $0.08/s
-    return Math.ceil(durationSeconds * 0.08 * 94 / 0.50);
-  }
-
-  // Cosmos Predict 2.5 — fixed ~5.8s output, no audio, always 48cr
-  if (id === "COSMOS_PREDICT_2_5") {
-    return 48;
-  }
-
-  return 46; // fallback
 };
 
 const PROMPT_SUGGESTIONS: Record<Tab, { label: string; prompt: string }[]> = {
@@ -3118,8 +3081,8 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
                 <strong>Need more credits?</strong>
                 <span>
                   {" "}
-                  Creator Lite gives you 1000cr/mo for voice, image & video — just
-                  $9/mo.
+                  Creator Lite gives you 1,200 credits/mo for voice, image & video — just
+                  ₹999/mo.
                 </span>
               </div>
               <a href="/pricing" className="cac-upsell-btn">
@@ -3438,7 +3401,7 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
       <div className="cac-floating-cta">
         <a href="/pricing" className="cac-floating-btn">
           ⚡ <strong>Get More Credits</strong>
-          <small>from $9/mo · 1000cr included</small>
+          <small>from ₹999/mo · 1,200 cr included</small>
         </a>
       </div>
     )}
