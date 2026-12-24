@@ -355,6 +355,37 @@ const calcVideoCredits = (
   }
 };
 
+/**
+ * Per-model DEFAULT settings — the state the composer lands in the instant you
+ * select the model. Declared once here and used by BOTH the "set defaults on
+ * model change" effect AND the picker dropdown, so the price shown next to a
+ * model always equals what you'll actually see once it's selected.
+ */
+const defaultVideoResolution = (modelId: string): string => {
+  const id = modelId?.toUpperCase() || "";
+  if (id.includes("WAN")) return "480p";
+  if (id === "GROK_IMAGINE") return "480p";
+  if (id === "LUMA_RAY_3_1") return "720p";
+  return "1080p";
+};
+const defaultVideoDuration = (modelId: string): number => {
+  const id = modelId?.toUpperCase() || "";
+  if (id === "VEO_3_1" || id === "VEO_3_1_FAST") return 4;
+  if (id === "HAILUO_02_PRO") return 6;
+  return 5;
+};
+/**
+ * Price shown next to each model in the PICKER: that model priced at its own
+ * default settings (no audio). A pure function of the model, so the list never
+ * re-prices when you switch models — the old bug priced every row with the
+ * single shared videoResolution, which the effect mutated on every switch, so
+ * selecting one model silently re-priced all the others. The selected model's
+ * exact live price (incl. manual resolution/duration/audio) is still shown on
+ * the button; the backend re-computes and is the source of truth at submit.
+ */
+const pickerVideoCredits = (modelId: string): number =>
+  calcVideoCredits(modelId, defaultVideoDuration(modelId), false, defaultVideoResolution(modelId));
+
 const PROMPT_SUGGESTIONS: Record<Tab, { label: string; prompt: string }[]> = {
   voice: [
     {
@@ -712,34 +743,12 @@ const CreateAIContentClient: React.FC = () => {
   const [videoInputFile, setVideoInputFile] = useState<File | null>(null);
   const [videoInputPreview, setVideoInputPreview] = useState<string | null>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
-  // Auto-set resolution + duration when model changes
+  // Auto-set resolution + duration when model changes — using the same
+  // per-model defaults the picker prices against (defaultVideoResolution /
+  // defaultVideoDuration), so a model's listed price matches its selected state.
 useEffect(() => {
-  const id = selectedVideoModel?.toUpperCase() || "";
-  const isWan   = id.includes("WAN");
-  const isGrok  = id === "GROK_IMAGINE";
-  const isVeo   = id === "VEO_3_1" || id === "VEO_3_1_FAST";
-  const isLuma  = id === "LUMA_RAY_3_1";
-  const isHailuo = id === "HAILUO_02_PRO";
-
-  // Set default resolution
-  if (isWan) {
-    setVideoResolution("480p");
-  } else if (isGrok) {
-    setVideoResolution("480p");
-  } else if (isLuma) {
-    setVideoResolution("720p");
-  } else {
-    setVideoResolution("1080p");
-  }
-
-  // Set default duration
-  if (isVeo) {
-    setVideoDuration(4);
-  } else if (isHailuo) {
-    setVideoDuration(6);
-  } else {
-    setVideoDuration(5);
-  }
+  setVideoResolution(defaultVideoResolution(selectedVideoModel));
+  setVideoDuration(defaultVideoDuration(selectedVideoModel));
 }, [selectedVideoModel]);
 
 // Dynamic duration options per model
@@ -1630,10 +1639,11 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
         }));
     return models.map((m: any) => ({
       value: m.id,
-      label: `${m.displayName} · ${calcVideoCredits(m.id, videoDuration, videoAudioEnabled, videoResolution)}cr`,
+      // Stable per-model price (model's own defaults) — never re-prices when you switch models.
+      label: `${m.displayName} · ${pickerVideoCredits(m.id)}cr`,
       logo: MODEL_LOGOS[m.id] ?? undefined,
     }));
-  }, [isLoggedIn, videoModels, videoDuration, videoAudioEnabled, videoResolution]);  
+  }, [isLoggedIn, videoModels]);  
 
   /* ══════════════════════════════════════════════════════════
      STUDIO SHELL — derived values only.
