@@ -130,7 +130,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can I make long AI videos completely free?",
-    a: "Partly. Every AI video tool has limits on free use, because each clip costs real computing power. On Scenith’s free Starter Forge plan you get 50 credits a month, 600 voice characters and the video editor with 720p watermarked export — enough to test the image-plus-voiceover workflow. AI video clips need credits from a paid plan, starting with the one-time Spark plan.",
+    a: "Partly. Every AI video tool has limits on free use, because each clip costs real computing power. On Scenith’s free Starter Forge plan you get 600 voice characters and the video editor with 720p watermarked export — enough to test the image-plus-voiceover workflow. AI video clips need credits from a paid plan, starting with the Spark plan at ₹99/month.",
   },
   {
     q: "How much does a 1-minute AI video cost?",
@@ -307,9 +307,9 @@ export default function HowToMakeLongAIVideosPage() {
             <article className="lav-route lav-route--hl">
               <span className="lav-route__tag">Lowest cost</span>
               <h3>Your first AI clips</h3>
-              <p className="lav-route__price">₹50 / $1 one-time · Spark</p>
+              <p className="lav-route__price">₹99 / $1.99 a month · Spark</p>
               <ul>
-                <li>50 credits + 3,000 voice characters</li>
+                <li>100 credits/month + 3,000 voice characters</li>
                 <li>All tools unlocked, 1080p, no watermark</li>
                 <li>Enough for about one 5-second clip on Wan 2.5</li>
                 <li>Starter Pack: 200 credits / month from ₹150 / $3</li>
