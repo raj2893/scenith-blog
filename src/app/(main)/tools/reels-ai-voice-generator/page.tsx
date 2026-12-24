@@ -940,7 +940,7 @@ export default function ReelsAIVoiceGeneratorPage() {
             <div className="final-cta-inner">
               <h2 id="finalcta-heading">Start Generating Reels Voiceovers Right Now</h2>
               <p>
-                Join 1,500+ creators already using Scenith AI Voice to produce consistent,
+                Join 15,000+ creators already using Scenith AI Voice to produce consistent,
                 high-quality short-form content at scale. Free to start. No credit card. No limits on creativity.
               </p>
               <a href={TARGET_URL} className="reels-main-cta final-cta-btn">

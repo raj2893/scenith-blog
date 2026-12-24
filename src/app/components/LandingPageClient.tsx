@@ -73,13 +73,6 @@ const homepageStructuredData = {
         "priceCurrency": "USD",
         "offerCount": "3"
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "10247",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "featureList": [
         "AI Voice Generation (40+ voices, 20+ languages)",
         "Professional Image Editor",
@@ -89,7 +82,7 @@ const homepageStructuredData = {
         "Media Compression & Conversion",
         "PDF Tools Suite (Merge, Split, Compress)",
         "10,000+ Premium SVG Icons",
-        "No watermarks on free plan",
+        "No watermarks on paid plans",
         "Browser-based, no downloads"
       ],
       "screenshot": "https://scenith.in/images/platform-screenshot.jpg",
@@ -185,7 +178,7 @@ const homepageStructuredData = {
           "name": "Can I use Scenith for commercial projects and client work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, but it depends on your plan. CREATOR and STUDIO plans include full commercial usage rights for all generated content - AI voices, edited images, subtitles, PDFs, and SVG icons. Create content for clients, monetized YouTube videos, podcasts, advertisements, client projects, and business materials. The BASIC free plan is for personal, non-commercial use only. Commercial users save $200+ monthly vs buying separate subscriptions for voice, design, PDF, and icon tools."
+            "text": "Yes. Every plan, including Free, includes full commercial usage rights for all generated content - AI voices, edited images, subtitles, PDFs, and SVG icons. Create content for clients, monetized YouTube videos, podcasts, advertisements, client projects, and business materials. Commercial users save $200+ monthly vs buying separate subscriptions for voice, design, PDF, and icon tools."
           }
         },
         {
@@ -827,7 +820,7 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
             </div>
             
             <p className="final-cta-note">
-              Join 2,500+ creators already growing with Scenith
+              Join 15,000+ creators already growing with Scenith
             </p>
           </div>
         </section>                
@@ -1877,7 +1870,7 @@ const [isIndianUser, setIsIndianUser] = useState<boolean | null>(null);
               },
               {
                 q: 'Does Scenith add watermarks to free content?',
-                a: 'No. Scenith never adds watermarks to any content you create — not on the free plan, not on paid plans. Your voiceovers, images, videos, and PDFs are always clean and professional, ready to publish directly to any platform.',
+                a: 'Paid plans never add a watermark. On the free plan, AI images and speed-tool videos carry a small watermark and export at up to 720p; voiceovers, PDFs and SVGs are always clean.',
               },
             ].map((item, i) => (
               <div key={i} style={{

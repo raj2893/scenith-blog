@@ -393,7 +393,7 @@ export default function FreeAIVoiceGenerator() {
             <Link href="https://scenith.in/tools/ai-voice-generation" className={styles.ctaButton}>
               Start Generating Voices Free →
             </Link>
-            <p>Join 1500+ creators crafting professional audio with Scenith!</p>
+            <p>Join 15,000+ creators crafting professional audio with Scenith!</p>
           </div>
         </section>
       </article>

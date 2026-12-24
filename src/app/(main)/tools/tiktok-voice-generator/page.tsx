@@ -894,7 +894,7 @@ export default function TikTokVoiceGeneratorPage() {
                 <span className="tkvg-cta-arrow" aria-hidden="true">→</span>
               </a>
               <div className="tkvg-mid-cta-proof">
-                <span>✅ 1,500+ creators</span>
+                <span>✅ 15,000+ creators</span>
                 <span>✅ No watermark</span>
                 <span>✅ Commercial rights</span>
                 <span>✅ All platforms</span>

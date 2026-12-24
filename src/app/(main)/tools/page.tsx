@@ -3,7 +3,7 @@ import ToolsIndex from './ToolsClient';
 
 export const metadata: Metadata = {
   title: 'Scenith Tools: Complete AI Content Creation Suite - 10+ Free Tools',
-  description: 'Access 10+ professional AI tools: AI Video Generator, Voice Generator, Image Editor, Background Remover, SVG Library, PDF Tools & more. Free forever, no watermark, commercial use allowed. Join 1500+ creators.',
+  description: 'Access 10+ professional AI tools: AI Video Generator, Voice Generator, Image Editor, Background Remover, SVG Library, PDF Tools & more. Free forever, no watermark, commercial use allowed. Join 15,000+ creators.',
   keywords: [
     'AI video generator',
     'text to video AI',

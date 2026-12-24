@@ -1328,7 +1328,7 @@ const TikTokVoiceGeneratorPage: React.FC = () => {
             <span className="ttvg-final-icon">🎵</span>
             <h2>Ready to Go Viral on TikTok?</h2>
             <p className="ttvg-final-desc">
-              Join 1,500+ creators using Scenith AI voice to power their TikTok growth. Generate your first professional TikTok voiceover in 3 seconds — free, no credit card, no watermark, full commercial rights.
+              Join 15,000+ creators using Scenith AI voice to power their TikTok growth. Generate your first professional TikTok voiceover in 3 seconds — free, no credit card, no watermark, full commercial rights.
             </p>
 
             <Link href={MAIN_TOOL_URL} className="ttvg-final-cta-btn">

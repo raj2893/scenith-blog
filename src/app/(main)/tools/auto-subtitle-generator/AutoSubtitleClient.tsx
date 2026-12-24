@@ -1027,7 +1027,7 @@ export default function AutoSubtitleClient() {
               <span className="asg-mega-accent">Subtitles in 60 Seconds?</span>
             </h2>
             <p className="asg-mega-sub">
-              Join 1,500+ creators who caption every video automatically with Scenith.
+              Join 15,000+ creators who caption every video automatically with Scenith.
               Free plan. No watermarks. No signup wall to try the tool.
             </p>
             <div className="asg-mega-cta-btns">

@@ -58,6 +58,24 @@ const PLAN_META: Record<string, {
     next: "CREATOR_LITE", nextName: "Creator Lite", price: "₹999/mo",
     monthlyCredits: 0, maxQuality: "720p",
   },
+  SPARK: {
+    name: "Spark", accent: "#6355dc",
+    gradientFrom: "#667eea", gradientTo: "#764ba2",
+    next: "CREATOR_LITE", nextName: "Creator Lite", price: "₹999/mo",
+    monthlyCredits: 100, maxQuality: "1080p",
+  },
+  MICRO: {
+    name: "Starter Pack", accent: "#6355dc",
+    gradientFrom: "#667eea", gradientTo: "#764ba2",
+    next: "CREATOR_LITE", nextName: "Creator Lite", price: "₹999/mo",
+    monthlyCredits: 200, maxQuality: "1080p",
+  },
+  STARTER_PLUS: {
+    name: "Starter Plus", accent: "#6355dc",
+    gradientFrom: "#667eea", gradientTo: "#764ba2",
+    next: "CREATOR_LITE", nextName: "Creator Lite", price: "₹999/mo",
+    monthlyCredits: 500, maxQuality: "1080p",
+  },
   CREATOR_LITE: {
     name: "Creator Lite", accent: "#818cf8",
     gradientFrom: "#818cf8", gradientTo: "#6355dc",
@@ -86,7 +104,7 @@ const PLAN_META: Record<string, {
 
 const TOOLS = [
   { id: "voice",            icon: "🎙️", label: "AI Voice",             category: "AI",     desc: "Convert text to natural-sounding speech",            path: "/tools/ai-voice-generation",     availableOn: ["BASIC","CREATOR_LITE","CREATOR","STUDIO","ADMIN"], tip: "Create voiceovers for your videos, podcasts & more." },
-  { id: "image",            icon: "🎨", label: "AI Image Generation",   category: "AI",     desc: "Generate stunning images from text prompts",          path: "/tools/ai-image-generation",     availableOn: ["BASIC","CREATOR_LITE","CREATOR","STUDIO","ADMIN"], tip: "Generate professional images with AI — from ₹99/mo." },
+  { id: "image",            icon: "🎨", label: "AI Image Generation",   category: "AI",     desc: "Generate stunning images from text prompts",          path: "/tools/ai-image-generation",     availableOn: ["BASIC","CREATOR_LITE","CREATOR","STUDIO","ADMIN"], tip: "Generate professional images with AI — from ₹99." },
   { id: "video",            icon: "🎬", label: "AI Video Generation",   category: "AI",     desc: "Create videos from text or images",                  path: "/tools/ai-video-generation",     availableOn: ["BASIC","CREATOR_LITE","CREATOR","STUDIO","ADMIN"], tip: "Bring ideas to life with AI-generated video." },
   { id: "bgRemoval",        icon: "✂️", label: "Background Removal",    category: "Image",  desc: "Remove backgrounds with AI precision",               path: "/tools/background-removal",      availableOn: ["BASIC","CREATOR_LITE","CREATOR","STUDIO","ADMIN"], tip: "Remove backgrounds from product photos instantly." },
   { id: "svgDownloads",     icon: "🔷", label: "SVG Library",           category: "Assets", desc: "Download premium vector icons & illustrations",      path: "svg-library",             availableOn: ["BASIC","CREATOR_LITE","CREATOR","STUDIO","ADMIN"], tip: "Access thousands of premium SVG icons & illustrations." },
@@ -184,9 +202,9 @@ function Skeleton({ w = "100%", h = 16 }: { w?: string | number; h?: number }) {
 ═══════════════════════════════════════════════════════ */
 function UpgradePopup({ plan, onClose }: { plan: string; onClose: () => void }) {
   const configs: Record<string, { emoji: string; headline: string; subtext: string; pills: string[]; btn: string }> = {
-    BASIC:        { emoji: "🚀", headline: "You're on the free plan",   subtext: "Get 1,200 credits/mo — use them for voice, images, video, BG removal & more from just ₹999/mo.", pills: ["1,200 credits/mo","AI Images & Video","No watermark","1080p export"],      btn: "Upgrade to Creator Lite →" },
+    BASIC:        { emoji: "🚀", headline: "You're on the free plan",   subtext: "Creator Lite gives you 1,200 credits/mo for images, video, BG removal & more for ₹999/mo. Plans start at ₹99.", pills: ["1,200 credits/mo","AI Images & Video","No watermark","1080p export"],      btn: "Upgrade to Creator Lite →" },
     CREATOR_LITE: { emoji: "⭐", headline: "Ready to level up?",        subtext: "Creator Spark lifts your credits to 2,500/mo with 1440p export and priority support.",        pills: ["2,500 credits/mo","1440p export","Priority support","500 BG removals"],    btn: "Upgrade to Creator Spark →" },
-    CREATOR:      { emoji: "👑", headline: "Go limitless with Odyssey", subtext: "5,200 credits/mo, 4K export, unlimited BG removals and dedicated support.",                   pills: ["5,200 credits/mo","4K export","Unlimited BG removals","Dedicated support"], btn: "Upgrade to Creator Odyssey →" },
+    CREATOR:      { emoji: "👑", headline: "Go limitless with Odyssey", subtext: "5,200 credits/mo, 4K export, 1,500 BG removals and dedicated support.",                   pills: ["5,200 credits/mo","4K export","1,500 BG removals","Dedicated support"], btn: "Upgrade to Creator Odyssey →" },
   };
   const cfg = configs[plan];
   if (!cfg) return null;
@@ -246,7 +264,7 @@ function ToolCard({ tool, plan, accentColor, creditsUsed, loading }: {
   tool: typeof TOOLS[0]; plan: string; accentColor: string;
   creditsUsed?: number; loading: boolean;
 }) {
-  const isLocked = !tool.availableOn.includes(plan);
+  const isLocked = !tool.availableOn.includes(plan) && !["SPARK","MICRO","STARTER_PLUS"].includes(plan);
   const hasUsed  = (creditsUsed ?? 0) > 0;
 
   const catColors: Record<string, string> = {
@@ -506,6 +524,9 @@ export default function UsageDashboard() {
         else if (planTypes.includes("STUDIO"))       setCurrentPlan("STUDIO");
         else if (planTypes.includes("CREATOR"))      setCurrentPlan("CREATOR");
         else if (planTypes.includes("CREATOR_LITE")) setCurrentPlan("CREATOR_LITE");
+        else if (planTypes.includes("STARTER_PLUS")) setCurrentPlan("STARTER_PLUS");
+        else if (planTypes.includes("MICRO"))        setCurrentPlan("MICRO");
+        else if (planTypes.includes("SPARK"))        setCurrentPlan("SPARK");
         else                                         setCurrentPlan("BASIC");
 
         const [summaryRes, historyRes, subRes] = await Promise.allSettled([
@@ -524,8 +545,11 @@ export default function UsageDashboard() {
           const planKey  = profileRes.data.role === "ADMIN" ? "ADMIN"
             : planTypes.includes("STUDIO")       ? "STUDIO"
             : planTypes.includes("CREATOR")      ? "CREATOR"
-            : planTypes.includes("CREATOR_LITE") ? "CREATOR_LITE" : "BASIC";
-          const limit = PLAN_META[planKey]?.monthlyCredits ?? 50;
+            : planTypes.includes("CREATOR_LITE") ? "CREATOR_LITE"
+            : planTypes.includes("STARTER_PLUS") ? "STARTER_PLUS"
+            : planTypes.includes("MICRO")        ? "MICRO"
+            : planTypes.includes("SPARK")        ? "SPARK" : "BASIC";
+          const limit = PLAN_META[planKey]?.monthlyCredits ?? 0;
           const bal   = profileRes.data.creditBalance ?? 0;
           setUsageSummary({
             monthlyCreditsUsed:  limit > 0 ? Math.max(0, limit - bal) : 0,
@@ -590,7 +614,7 @@ export default function UsageDashboard() {
 
   /* ── DERIVED VALUES ── */
   const planExpiry = activePlans.find(p =>
-    ["STUDIO","CREATOR","CREATOR_LITE"].includes(p.planType)
+    ["STUDIO","CREATOR","CREATOR_LITE","STARTER_PLUS","MICRO","SPARK"].includes(p.planType)
   )?.expiryDate ?? null;
   const days = daysLeft(planExpiry);
 
@@ -818,7 +842,7 @@ export default function UsageDashboard() {
               {/* Untried tools */}
               {(() => {
                 const usedIds = new Set(Object.keys(usageSummary?.usageByTool ?? {}).filter(k => (usageSummary?.usageByTool?.[k] ?? 0) > 0));
-                const untried = TOOLS.filter(t => t.availableOn.includes(currentPlan) && !usedIds.has(t.id)).slice(0, 6);
+                const untried = TOOLS.filter(t => (t.availableOn.includes(currentPlan) || ["SPARK","MICRO","STARTER_PLUS"].includes(currentPlan)) && !usedIds.has(t.id)).slice(0, 6);
                 if (!untried.length) return null;
                 return (
                   <div style={{ background: "linear-gradient(135deg,#f0f4ff,#f5f0ff)", border: "1px solid rgba(99,85,220,0.15)", borderRadius: 20, padding: "28px 28px 24px" }}>
@@ -1149,10 +1173,12 @@ export default function UsageDashboard() {
                   <p style={{ fontSize: 13, color: "#9ca3af", marginBottom: 20 }}>See what you're missing out on</p>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
                     {(meta.next === "CREATOR_LITE"
-                      ? [["Credits/mo","50","300"],["AI Image & Video","✗","✓"],["Max quality","720p","1080p"],["Watermark","Yes","No"]]
+                      ? (currentPlan === "BASIC"
+                          ? [["Credits/mo","0","1,200"],["AI Image & Video","✗","✓"],["Max quality","720p","1080p"],["Watermark","Yes","No"]]
+                          : [["Credits/mo",meta.monthlyCredits.toLocaleString(),"1,200"],["Content Engine","✗","✓"],["BG removals","20","100"],["Voice chars/mo",({ SPARK: "3,000", MICRO: "10,000", STARTER_PLUS: "25,000" } as Record<string, string>)[currentPlan] ?? "—","50,000"]])
                       : meta.next === "CREATOR"
-                      ? [["Credits/mo","300","900"],["Max quality","1080p","1440p"],["BG removals","100","500"],["Priority support","✗","✓"]]
-                      : [["Credits/mo","900","2,500"],["Max quality","1440p","4K"],["BG removals","500","Unlimited"],["Support","Standard","Dedicated"]]
+                      ? [["Credits/mo","1,200","2,500"],["Max quality","1080p","1440p"],["BG removals","100","500"],["Priority support","✗","✓"]]
+                      : [["Credits/mo","2,500","5,200"],["Max quality","1440p","4K"],["BG removals","500","1,500"],["Support","Standard","Dedicated"]]
                     ).map(([feat, curr, next]) => (
                       <div key={feat} style={{ background: "#f9fafb", border: "1px solid #e5e7eb", borderRadius: 12, padding: "14px 16px" }}>
                         <div style={{ fontSize: 11, color: "#9ca3af", marginBottom: 8, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em" }}>{feat}</div>

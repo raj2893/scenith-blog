@@ -130,13 +130,11 @@ const PremiumUpgradePopup: React.FC<PremiumUpgradePopupProps> = ({ isOpen, onClo
 
               <div className="premium-popup-text">
               <div className="urgency-section">
-                <div className="new-year-popup-badge">🎉 New Year Special! 🎉</div>
+                <div className="new-year-popup-badge">🎙️ More AI Voice</div>
                     
                 <div className="fomo-banner">
                   <span className="fire-emoji">🔥</span>
-                  <strong>18 creators</strong> upgraded this week
-                  <span className="highlight">— only 8 spots left at 75% OFF!</span>
-                  <span className="blink-text">Running out fast</span>
+                  <strong>25% introductory discount</strong> on every plan
                 </div>
                     
                 <h2>Want Higher AI Voice Generation Limit?</h2>
@@ -144,14 +142,14 @@ const PremiumUpgradePopup: React.FC<PremiumUpgradePopupProps> = ({ isOpen, onClo
               </div>                
 
                 <div className="discount-highlight">
-                  <span className="discount-percentage">75% OFF</span>
-                  <span className="limited-slots">First 26 Users Only!</span>
+                  <span className="discount-percentage">25% OFF</span>
+                  <span className="limited-slots">Introductory price</span>
                 </div>
 
                 <div className="premium-features">
                   <div className="premium-feature-item">
                     <span className="feature-icon">⚡</span>
-                    <span>50,000+ characters/month</span>
+                    <span>50,000 characters/month (Creator Lite)</span>
                   </div>
                   <div className="premium-feature-item">
                     <span className="feature-icon">🎤</span>
@@ -160,7 +158,7 @@ const PremiumUpgradePopup: React.FC<PremiumUpgradePopupProps> = ({ isOpen, onClo
                 </div>
 
                 <button className="premium-upgrade-button" onClick={handleUpgrade}>
-                  <span>Claim 75% OFF Now</span>
+                  <span>See Plans →</span>
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>

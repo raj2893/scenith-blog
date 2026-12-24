@@ -186,7 +186,7 @@ export default function AIImageUpgradePopup({ onClose }: Props) {
             Free plan has no image credits.{" "}
             <strong style={{ color: "rgba(255,255,255,0.78)" }}>Creator Lite</strong> starts at 1,200 credits/mo,{" "}
             <strong style={{ color: "rgba(255,255,255,0.78)" }}>Creator Spark</strong> gives 2,500 credits/mo, and{" "}
-            <strong style={{ color: "rgba(255,255,255,0.78)" }}>Creator Odyssey</strong> gives 5,200 credits/mo — all 4 models included.
+            <strong style={{ color: "rgba(255,255,255,0.78)" }}>Creator Odyssey</strong> gives 5,200 credits/mo — every image model included.
           </p>
 
           {/* Stats comparison row — 3 plans */}

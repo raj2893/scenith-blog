@@ -2087,7 +2087,7 @@ const [resolution, setResolution] = useState("480p"); // default to cheapest
                 </a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ fontSize: 11, color: '#3a3a52' }}>⭐⭐⭐⭐⭐ 1,500+ creators trust Scenith</span>
+                <span style={{ fontSize: 11, color: '#3a3a52' }}>⭐⭐⭐⭐⭐ 15,000+ creators trust Scenith</span>
                 <button onClick={() => setShowWelcomeModal(false)} style={{ background: 'none', border: 'none', color: '#3a3a52', fontSize: 11, cursor: 'pointer', textDecoration: 'underline' }}>Continue free</button>
               </div>
             </div>

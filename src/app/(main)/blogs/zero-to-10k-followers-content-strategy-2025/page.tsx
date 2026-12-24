@@ -6,7 +6,7 @@ import styles from '../../../../../styles/ScenithAI.module.css';
 export const metadata: Metadata = {
   title: "From Zero to 10K Followers: Content Strategy That Actually Works in 2025",
   description:
-    "Tired of posting without results? Learn the proven content strategy that helped 500+ creators go from 0 to 10,000 followers in 90 days.",
+    "Tired of posting without results? Learn the proven content strategy that helped 15,000+ creators go from 0 to 10,000 followers in 90 days.",
   keywords: [
     "Scenith AI",
     "Social Media Growth",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "From Zero to 10K Followers: Content Strategy That Actually Works in 2025",
     description:
-      "Tired of posting without results? Learn the proven content strategy that helped 500+ creators go from 0 to 10,000 followers in 90 days.",
+      "Tired of posting without results? Learn the proven content strategy that helped 15,000+ creators go from 0 to 10,000 followers in 90 days.",
     url: "https://scenith.in/blogs/zero-to-10k-followers-content-strategy-2025",
     siteName: "Scenith",
     locale: "en_US",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "From Zero to 10K Followers: Content Strategy That Actually Works in 2025",
     description:
-      "Tired of posting without results? Learn the proven content strategy that helped 500+ creators go from 0 to 10,000 followers in 90 days.",
+      "Tired of posting without results? Learn the proven content strategy that helped 15,000+ creators go from 0 to 10,000 followers in 90 days.",
     creator: "@scenith",
   },
 };
@@ -48,7 +48,7 @@ export default function ZeroTo10KFollowers() {
             '@type': 'Article',
             headline: 'From Zero to 10K Followers: Content Strategy That Actually Works in 2025',
             description:
-              'Tired of posting without results? Learn the proven content strategy that helped 500+ creators go from 0 to 10,000 followers in 90 days.',
+              'Tired of posting without results? Learn the proven content strategy that helped 15,000+ creators go from 0 to 10,000 followers in 90 days.',
             author: {
               '@type': 'Organization',
               name: 'Scenith',

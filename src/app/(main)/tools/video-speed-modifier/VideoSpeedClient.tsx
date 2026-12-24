@@ -1562,7 +1562,7 @@ const getAvailableQualities = (role: string): string[] => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 id="testimonials-title">Trusted by Over 1500+ creators Worldwide</h2>
+          <h2 id="testimonials-title">Trusted by Over 15,000+ creators Worldwide</h2>
           <p className="section-description">
             Join thousands of satisfied users who rely on our video speed editor for their creative projects.
           </p>
@@ -2069,7 +2069,7 @@ const getAvailableQualities = (role: string): string[] => {
           viewport={{ once: true }}
         >
           <h2 id="cta-title">Ready to Adjust Your Video Speed?</h2>
-          <p>Join over 1500+ creators who trust our video speed editor. Start creating dynamic videos today - completely free!</p>
+          <p>Join over 15,000+ creators who trust our video speed editor. Start creating dynamic videos today - completely free!</p>
           <button
             className="cta-button"
             onClick={() => {
