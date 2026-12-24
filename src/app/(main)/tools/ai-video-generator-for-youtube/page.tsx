@@ -896,7 +896,7 @@ export default function AIVideoGeneratorYouTubePage() {
                 <span className="ytv-big-cta-tag">🎬 Build Your YouTube Empire with AI</span>
                 <h2 id="ytv-bigcta-heading">Start Generating YouTube Videos in 30 Seconds</h2>
                 <p>
-                  Join 1,500+ creators already using Scenith to produce cinematic AI video
+                  Join 15,000+ creators already using Scenith to produce cinematic AI video
                   for their YouTube channels. 5 models. 1080p output. Instant MP4 download.
                   Commercial rights included. Start free — no credit card required.
                 </p>

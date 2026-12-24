@@ -1108,7 +1108,7 @@ export default function PodcastAIVoiceGeneratorPage() {
               </span>
             </h2>
             <p className="pvg-final-cta__desc">
-              Join 1,500+ creators who use Scenith to produce professional audio content. 40+ natural voices.
+              Join 15,000+ creators who use Scenith to produce professional audio content. 40+ natural voices.
               20+ languages. Instant MP3. Commercial rights included. Forever free to start.
             </p>
 

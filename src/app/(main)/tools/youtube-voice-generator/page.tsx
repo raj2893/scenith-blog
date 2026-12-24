@@ -801,7 +801,7 @@ export default function YouTubeVoiceGeneratorPage() {
                 <span className="yvg-cta-arrow" aria-hidden="true">→</span>
               </Link>
               <div className="yvg-mid-cta-trust">
-                <span>✅ 1,500+ creators trust Scenith</span>
+                <span>✅ 15,000+ creators trust Scenith</span>
                 <span>✅ No watermark</span>
                 <span>✅ Monetizable on YouTube</span>
               </div>

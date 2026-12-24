@@ -1705,7 +1705,7 @@ const FacelessYouTubePage = () => {
             </h2>
 
             <p className="fy-final-desc">
-              Join 1500+ creators who are building profitable faceless YouTube channels in 2026 with
+              Join 15,000+ creators who are building profitable faceless YouTube channels in 2026 with
               Scenith AI. Generate your first complete video — script, voiceover, SEO metadata — in under
               45 minutes. No camera. No face. No team. Just AI and your niche expertise.
             </p>

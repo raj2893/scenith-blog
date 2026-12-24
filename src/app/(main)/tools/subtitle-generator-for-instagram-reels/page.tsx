@@ -853,7 +853,7 @@ export default function InstagramReelsSubtitlePage() {
               Ready to Make Every Reel Unmissable?
             </h2>
             <p className="igr-finalcta__sub">
-              Join 1,500+ creators who've already unlocked higher reach, better retention,
+              Join 15,000+ creators who've already unlocked higher reach, better retention,
               and a wider audience — just by adding captions to their Reels.
               Free. No watermark. Takes 2 minutes.
             </p>

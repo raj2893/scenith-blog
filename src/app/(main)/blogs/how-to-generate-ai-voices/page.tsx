@@ -338,7 +338,7 @@ export default function HowToGenerateAIVoices() {
             <Link href="https://scenith.in/dashboard" className={styles.ctaButton}>
               Start Generating Free →
             </Link>
-            <p>Join 1500+ creators who add professional voiceovers in seconds!</p>
+            <p>Join 15,000+ creators who add professional voiceovers in seconds!</p>
           </div>
         </section>
       </article>

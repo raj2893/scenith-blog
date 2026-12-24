@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'YouTube Text to Speech – AI Voice Generator for Video Creators (100% Free)',
-    description: 'Create professional YouTube voiceovers in seconds. Free AI text-to-speech tool trusted by 1500+ creators. Perfect for YouTube videos, Shorts, and monetized channels.',
+    description: 'Create professional YouTube voiceovers in seconds. Free AI text-to-speech tool trusted by 15,000+ creators. Perfect for YouTube videos, Shorts, and monetized channels.',
     type: 'website',
     url: 'https://scenith.in/tools/youtube-ai-voice-generation',
     images: [

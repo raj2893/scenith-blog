@@ -1070,7 +1070,7 @@ export default function AddSubtitlesOnlineFree() {
         <div className="container">
           <p className="section-eyebrow">What creators say</p>
           <h2 className="section-title" id="review-title">
-            Trusted by <em>1 500+ Creators</em><br />Worldwide
+            Trusted by <em>15000+ Creators</em><br />Worldwide
           </h2>
           <div className="testimonials-row" role="list">
             {[

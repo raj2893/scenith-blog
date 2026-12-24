@@ -315,7 +315,7 @@ const STATIC_VIDEO_MODELS = [
 
 /**
  * Mirrors VideoGenModel.calculateCredits() from the backend (active fal.ai models).
- *   credits = ceil(seconds × ratePerSecondUsd × 188)   (1 credit = ₹0.50, $1 = ₹94)
+ *   credits = ceil(seconds × ratePerSecondUsd × 188)   (188 credits = $1 of API cost)
  * Shows the live cost in the UI before submitting; the backend re-computes and is
  * the source of truth. Only Kling 3.0 Pro changes price with audio.
  * NOTE: Seedance reference-to-video is ×0.6 server-side; this shows the full price.
@@ -3279,7 +3279,7 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
                 }}
                 onClick={() => setShowFreeVideoModal(false)}
               >
-                Unlock AI Video — from $1/mo →
+                Unlock AI Video — from ₹99 / $1.99 →
               </a>
               <button
                 onClick={() => setShowFreeVideoModal(false)}
@@ -3383,7 +3383,7 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
                 }}
                 onClick={() => setShowImageUpgradeModal(false)}
               >
-                ✨ Unlock Better Models — from ₹50
+                ✨ Unlock Better Models — from ₹99 / $1.99
               </a>
 
               {/* Secondary — continue with Stability */}
@@ -3411,7 +3411,7 @@ const VIDEO_DURATION_OPTIONS = useMemo(() => {
       <div className="cac-floating-cta">
         <a href="/pricing" className="cac-floating-btn">
           ⚡ <strong>Get More Credits</strong>
-          <small>from ₹999/mo · 1,200 cr included</small>
+          <small>from ₹99 · Spark gives 100 cr</small>
         </a>
       </div>
     )}

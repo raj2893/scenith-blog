@@ -52,7 +52,7 @@ export default function StorytellingAIVoiceGeneratorPage() {
             </Link>
           </div>
           <div className="hero-stats">
-            <span>⭐ 4.8/5 from 2,500+ creators</span>
+            <span>⭐ 4.8/5 from 15,000+ creators</span>
             <span>🎧 500K+ stories generated</span>
             <span>🌍 20+ languages supported</span>
           </div>

@@ -7,7 +7,7 @@ import "../../../../../styles/tools/SocialMediaImageGenerator.css";
 export const metadata: Metadata = {
   title: "Free AI Image Generator for Social Media – Create Scroll-Stopping Visuals in Seconds | Scenith",
   description:
-    "Generate stunning AI images for Instagram, YouTube, TikTok, Facebook & Pinterest — free. No design skills needed. 8 art styles, instant download, commercial use. Used by 1500+ creators worldwide.",
+    "Generate stunning AI images for Instagram, YouTube, TikTok, Facebook & Pinterest — free. No design skills needed. 8 art styles, instant download, commercial use. Used by 15,000+ creators worldwide.",
   keywords: [
     "ai image generator for social media",
     "social media image generator",
@@ -226,7 +226,7 @@ const SocialMediaImageGeneratorPage = () => {
         <div className="smig-container">
           <div className="smig-hero-badge">
             <span className="smig-badge-icon">✨</span>
-            <span className="smig-badge-text">Trusted by 1500+ Creators Worldwide</span>
+            <span className="smig-badge-text">Trusted by 15,000+ creators Worldwide</span>
           </div>
 
           <h1 className="smig-hero-title">

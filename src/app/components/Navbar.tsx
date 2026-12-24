@@ -441,7 +441,7 @@ const Navbar: React.FC<NavbarProps> = ({ pageType, scrollToSection }) => {
                     <div className="credits-dropdown-header">Credit Balance</div>
                     <div className="credits-dropdown-amount">⚡ {credits > 9999 ? '9,999+' : credits.toLocaleString()} cr</div>
                     <div className="credits-dropdown-plan">
-                      Plan: <strong>{isLoggedIn ? (userProfile ? 'Pro' : 'Free') : 'Free'}</strong>
+                      Plan: <strong>{isLoggedIn && credits > 0 ? 'Paid' : 'Free'}</strong>\
                     </div>
 
                     {/* Compact generation summary */}
@@ -454,7 +454,7 @@ const Navbar: React.FC<NavbarProps> = ({ pageType, scrollToSection }) => {
                         const isHuge = credits > 500;
                         const images = isHuge ? '99+' : String(Math.floor(credits / 5));
                         const videos = Math.floor(credits / 24);
-                        const voiceStr = isHuge ? '99+' : `${Math.min(Math.floor(credits * 100 / 200), 999)}m`;
+                        const voiceStr = isHuge ? '99+' : String(Math.floor(credits / 94));
                         return (
                           <>
                             <div style={{ display: 'flex', gap: 5, marginBottom: credits <= 50 ? 6 : 0 }}>
@@ -464,7 +464,7 @@ const Navbar: React.FC<NavbarProps> = ({ pageType, scrollToSection }) => {
                               </div>
                               <div style={{ flex: 1, textAlign: 'center', background: 'rgba(92,77,232,0.07)', borderRadius: 7, padding: '5px 4px' }}>
                                 <div style={{ fontSize: 14, fontWeight: 800, color: '#5c4de8' }}>{voiceStr}</div>
-                                <div style={{ fontSize: 9, color: '#7070a0' }}>🎙️ voice</div>
+                                <div style={{ fontSize: 9, color: '#7070a0' }}>🎬 720p vids</div>
                               </div>
                               <div style={{ flex: 1, textAlign: 'center', background: videos >= 1 ? 'rgba(92,77,232,0.07)' : 'rgba(245,158,11,0.06)', borderRadius: 7, padding: '5px 4px' }}>
                                 <div style={{ fontSize: 14, fontWeight: 800, color: videos >= 1 ? '#5c4de8' : '#d97706' }}>{videos >= 1 ? (isHuge ? '99+' : videos) : '—'}</div>

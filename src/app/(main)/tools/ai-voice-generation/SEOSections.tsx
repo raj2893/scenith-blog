@@ -1278,7 +1278,7 @@ export default function SEOSections({ scrollToSection }: SEOSectionsProps) {
     {/* ORIGINAL Testimonials Section */}
     <section className="testimonials-section" id="testimonials" role="region" aria-labelledby="testimonials-title">
       <div className="container">
-        <h2 id="testimonials-title">Trusted by Over 1500+ Creators Worldwide</h2>
+        <h2 id="testimonials-title">Trusted by Over 15,000+ creators Worldwide</h2>
         <p className="section-description">
           Join thousands of satisfied users who rely on our AI voice generator for their professional audio projects.
         </p>

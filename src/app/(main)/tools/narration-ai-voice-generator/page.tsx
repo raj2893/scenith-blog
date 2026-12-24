@@ -1080,7 +1080,7 @@ export default function NarrationAIVoiceGeneratorPage() {
             Your Next Narration Project Starts Here
           </h2>
           <p className="final-cta-sub">
-            Join 1,500+ creators already producing professional AI narration with Scenith.
+            Join 15,000+ creators already producing professional AI narration with Scenith.
             Free to start. No credit card. Instant results.
           </p>
           <a

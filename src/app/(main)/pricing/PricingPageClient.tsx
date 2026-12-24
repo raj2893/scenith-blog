@@ -717,7 +717,7 @@ const FAQ = [
   },
   {
     q: 'Do you offer refunds?',
-    a: 'We don\'t offer refunds on plans or topups. That\'s why we recommend starting on the free plan — it gives you real access to core features so you can judge quality before committing.'
+    a: 'We don\'t offer refunds on plans or top-ups. If a generation fails, its credits go back to your balance automatically. To test the AI models first, start with Spark — ₹99 / $1.99, one-time, 100 credits.'
   },
 ];
 
@@ -1179,14 +1179,14 @@ export default function PricingPageClient() {
       { name: 'Starter Plus', role: 'STARTER_PLUS', ...priced(p.starterPlus, o.starterPlus), credits: 500, ttsLimit: 25000, tagline: 'More room to create every month.', features: ['25,000 voice chars/mo', 'All tools unlocked', '1080p · No watermark', 'Topups available'] },
       { name: 'Creator Lite', role: 'CREATOR_LITE', ...priced(p.lite, o.lite), credits: 1200, ttsLimit: 50000, tagline: 'Create with AI — and know what to post next.', features: ['🗓️ Content Engine — 25 planning days/mo', '50,000 voice chars/mo', 'All AI models unlocked', '1080p · No watermark', '30 speed videos · 100 BG removals', 'Unlimited SVGs · Topups available'] },
       { name: 'Creator Spark', role: 'CREATOR', ...priced(p.creator, o.creator), credits: 2500, ttsLimit: 150000, popular: true, tagline: 'Everything you need to go pro.', features: ['🗓️ Content Engine — 60 planning days/mo', '150,000 voice chars/mo', 'All AI models · 1440p export', '60 speed videos · 500 BG removals', 'Unlimited SVGs · Priority support', 'Topups available'] },
-      { name: 'Creator Odyssey', role: 'STUDIO', ...priced(p.studio, o.studio), credits: 5200, ttsLimit: 300000, tagline: 'Unlimited power for serious creators.', features: ['🗓️ Content Engine — 90 planning days/mo', '300,000 voice chars/mo', 'All AI models · 4K export', 'Unlimited speed videos + BG removals', 'Fastest queue · Dedicated support', 'Topups available'] },
+      { name: 'Creator Odyssey', role: 'STUDIO', ...priced(p.studio, o.studio), credits: 5200, ttsLimit: 300000, tagline: 'Unlimited power for serious creators.', features: ['🗓️ Content Engine — 90 planning days/mo', '300,000 voice chars/mo', 'All AI models · 4K export', 'Unlimited speed videos · 1,500 BG removals', 'Fastest queue · Dedicated support', 'Topups available'] },
     ];
   };
 
   const getTopupPacks = (): TopupPack[] => {
     if (isIndianUser === null) return [
       { name: 'Small Pack', planType: 'TOPUP_SMALL', credits: 300, voiceChars: 10000, price: 0, currency: 'LOADING', perCreditLabel: '—' },
-      { name: 'Medium Pack', planType: 'TOPUP_MEDIUM', credits: 1000, voiceChars: 30000, price: 0, currency: 'LOADING', perCreditLabel: '—', badge: '⭐ Best Value' },
+      { name: 'Medium Pack', planType: 'TOPUP_MEDIUM', credits: 1000, voiceChars: 30000, price: 0, currency: 'LOADING', perCreditLabel: '—', badge: '⭐ Most Popular' },
       { name: 'Large Pack', planType: 'TOPUP_LARGE', credits: 3000, voiceChars: 100000, price: 0, currency: 'LOADING', perCreditLabel: '—' },
     ];
     const currency = isIndianUser ? 'INR' : 'USD';
@@ -1196,7 +1196,7 @@ export default function PricingPageClient() {
     const perCredit = (p: number, c: number) => isIndianUser ? `₹${(p / c).toFixed(2)}/cr` : `$${(p / c).toFixed(3)}/cr`;
     return [
       { name: 'Small Pack', planType: 'TOPUP_SMALL', credits: 300, voiceChars: 10000, price: prices.small, originalPrice: originals.small, currency, symbol, perCreditLabel: perCredit(prices.small, 300) },
-      { name: 'Medium Pack', planType: 'TOPUP_MEDIUM', credits: 1000, voiceChars: 30000, price: prices.medium, originalPrice: originals.medium, currency, symbol, badge: '⭐ Best Value', perCreditLabel: perCredit(prices.medium, 1000) },
+      { name: 'Medium Pack', planType: 'TOPUP_MEDIUM', credits: 1000, voiceChars: 30000, price: prices.medium, originalPrice: originals.medium, currency, symbol, badge: '⭐ Most Popular', perCreditLabel: perCredit(prices.medium, 1000) },
       { name: 'Large Pack', planType: 'TOPUP_LARGE', credits: 3000, voiceChars: 100000, price: prices.large, originalPrice: originals.large, currency, symbol, perCreditLabel: perCredit(prices.large, 3000) },
     ];
   };
@@ -1219,7 +1219,7 @@ export default function PricingPageClient() {
         <div className="v3-ticker-inner">
           <span className="v3-ticker-pill">🔥 LIMITED TIME</span>
           All plans are 25% off introductory pricing — lock in your rate today
-          <span className="v3-ticker-pill">2,500+ creators</span>
+          <span className="v3-ticker-pill">15,000+ creators</span>
         </div>
       </div>
 
@@ -1236,7 +1236,7 @@ export default function PricingPageClient() {
                 <div key={i} className="v3-proof-avatar" style={{ background: `linear-gradient(135deg, hsl(${220+i*24},70%,60%), hsl(${260+i*20},65%,55%))` }}>{l}</div>
               ))}
             </div>
-            <span className="v3-proof-text"><strong>2,500+ creators</strong> are building with Scenith</span>
+            <span className="v3-proof-text"><strong>15,000+ creators</strong> are building with Scenith</span>
           </motion.div>
 
           <motion.h1 className="v3-h1" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.08 }}>
@@ -1441,11 +1441,11 @@ export default function PricingPageClient() {
                             </div>
                           ) : (
                             <div className="v3-price-area">
-                              {plan.originalPrice && <div className="v3-price-strike">{plan.symbol}{plan.originalPrice}/mo</div>}
+                              {plan.originalPrice && <div className="v3-price-strike">{plan.symbol}{plan.originalPrice}{plan.role === 'SPARK' ? '' : '/mo'}</div>}
                               <div className="v3-price-row">
                                 <span className="v3-price-sym">{plan.symbol}</span>
                                 <span className="v3-price-num">{plan.price}</span>
-                                <span className="v3-price-per">/mo</span>
+                                <span className="v3-price-per">{plan.role === 'SPARK' ? 'one-time' : '/mo'}</span>
                               </div>
                               <span className="v3-price-save">✓ 25% introductory discount</span>
                             </div>
@@ -1607,11 +1607,11 @@ export default function PricingPageClient() {
                             </div>
                           ) : (
                             <div className="v3-price-area">
-                              {plan.originalPrice && <div className="v3-price-strike">{plan.symbol}{plan.originalPrice}/mo</div>}
+                              {plan.originalPrice && <div className="v3-price-strike">{plan.symbol}{plan.originalPrice}{plan.role === 'SPARK' ? '' : '/mo'}</div>}
                               <div className="v3-price-row">
                                 <span className="v3-price-sym">{plan.symbol}</span>
                                 <span className="v3-price-num">{plan.price}</span>
-                                <span className="v3-price-per">/mo</span>
+                                <span className="v3-price-per">{plan.role === 'SPARK' ? 'one-time' : '/mo'}</span>
                               </div>
                               <span className="v3-price-save">✓ 25% introductory discount</span>
                             </div>
@@ -1829,7 +1829,7 @@ export default function PricingPageClient() {
       <div className="v3-explain">
         <p className="v3-explain-label">How Credits Work</p>
         <h2 className="v3-explain-title">One credit pool.<br />Every AI tool.</h2>
-        <p className="v3-explain-sub">Credits are your universal AI fuel. Use them across voice, images, video, and more — no tool-specific limits.</p>
+        <p className="v3-explain-sub">Credits are your universal AI fuel. Use them across images, video and AI tools. Voice comes with its own monthly character allowance.</p>
         <div className="v3-credit-grid">
           {CREDIT_USES.map((item, i) => (
             <motion.div key={i} className="v3-credit-card" initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.42, delay: i * 0.06 }}>
@@ -1868,13 +1868,13 @@ export default function PricingPageClient() {
               </thead>
               <tbody>
                 {[
-                  ['Monthly Credits',          '0',     '100',          '200',          '500',          '1,200',        '2,500',        '5,200'],
+                  ['Monthly Credits',          '0',     '100 (one-time)',          '200',          '500',          '1,200',        '2,500',        '5,200'],
                   ['🎬 AI videos (up to)',      '0',     '4',            '8',            '20',            '50',           '104',          '216'],
                   ['🖼️ AI images (up to)',      '0',     '20',           '40',           '100',           '240',          '500',          '1,040'],
                   ['🗓️ Content Engine',        '✗',     '✗',            '✗',            '✗',            '✓',            '✓',            '✓'],
                   ['Planning days / mo',       '—',     '—',            '—',            '—',            '25',           '60',           '90'],
                   ['Active plans at once',     '—',     '—',            '—',            '—',            '1',            '3',            '10'],
-                  ['Platforms per plan',       '—',     '—',            '—',            '—',            '3',            '5',            'All 4'],
+                  ['Platforms per plan',       '—',     '—',            '—',            '—',            '3',            'All 4',        'All 4'],
                   ['Voice Characters / mo',    '600',   '3,000',      '10,000',       '25,000',       '50,000',       '150,000',      '300,000'],
                   ['Chars per Request',        '200',   '500',          '700',          '700',          '700',          '4,000',        '6,000'],
                   ['AI Video Generation',      '✗',     '✓ All models', '✓ All models', '✓ All models', '✓ All models', '✓ All models', '✓ All models'],
@@ -1995,7 +1995,7 @@ export default function PricingPageClient() {
             Start creating with AI<br /><em>in seconds</em>
           </motion.h2>
           <motion.p className="v3-final-sub" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}>
-            Join 2,500+ creators already using Scenith. Free to start, powerful when you're ready to grow.
+            Join 15,000+ creators already using Scenith. Free to start, powerful when you're ready to grow.
           </motion.p>
           <motion.div className="v3-final-cta-row" initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.18 }}>
             {!isLoggedIn ? (

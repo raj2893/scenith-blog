@@ -1913,7 +1913,7 @@ MICRO-TOOL END */}
     <section className="cta-section" id="get-started" role="region" aria-labelledby="cta-title">
       <div className="container">
         <h2 id="cta-title">Ready to Create Stunning Audio?</h2>
-        <p>Join over 1500+ creators who trust our AI voice generator. Start producing professional voiceovers for your videos, podcasts, and projects today - completely free!</p>
+        <p>Join over 15,000+ creators who trust our AI voice generator. Start producing professional voiceovers for your videos, podcasts, and projects today - completely free!</p>
        <a href="https://scenith.in/create-ai-content?tab=voice"
           className="cta-button"
           aria-label="Start using the free AI voice generator tool"
@@ -2151,7 +2151,7 @@ MICRO-TOOL END */}
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ fontSize: '11px', color: '#3a3a52' }}>⭐⭐⭐⭐⭐ 1,500+ creators trust Scenith</span>
+                <span style={{ fontSize: '11px', color: '#3a3a52' }}>⭐⭐⭐⭐⭐ 15,000+ creators trust Scenith</span>
                 <button
                   onClick={() => setShowWelcomeModal(false)}
                   style={{ background: 'none', border: 'none', color: '#3a3a52', fontSize: '11px', cursor: 'pointer', textDecoration: 'underline' }}

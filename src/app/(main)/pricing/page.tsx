@@ -4,7 +4,7 @@ import PricingPageClient from "./PricingPageClient";
 export const metadata: Metadata = {
   title: "Scenith Pricing — Plans for AI Creation & Content Planning",
   description:
-    "Scenith plans from ₹99/mo. Generate AI images, videos and voiceovers, and plan your content calendar with Content Engine. Start free — AI voice and core tools, no card required.",
+    "Scenith plans from ₹99. Generate AI images, videos and voiceovers, and plan your content calendar with Content Engine. Start free — AI voice and core tools, no card required.",
   keywords: [
     'scenith pricing',
     'pricing plans',
