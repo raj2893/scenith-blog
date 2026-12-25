@@ -229,12 +229,12 @@ export default function SvgLibraryUpgradePopup({ onClose }: Props) {
             <span style={{
               fontSize: "1.4rem", fontWeight: 900, color: "#ff6b6b",
               letterSpacing: "-0.03em",
-            }}>₹99<span style={{ fontSize: "0.75rem", fontWeight: 600 }}> one-time</span></span>
+            }}>₹99<span style={{ fontSize: "0.75rem", fontWeight: 600 }}>/mo</span></span>
             <span style={{ color: "rgba(255,255,255,0.25)", fontSize: "1.1rem" }}>·</span>
             <span style={{
               fontSize: "1.15rem", fontWeight: 900, color: "#feca57",
               letterSpacing: "-0.02em",
-            }}>$1.99<span style={{ fontSize: "0.75rem", fontWeight: 600 }}> one-time</span></span>
+            }}>$1.99<span style={{ fontSize: "0.75rem", fontWeight: 600 }}>/mo</span></span>
             <span style={{
               marginLeft: "auto",
               background: "rgba(72,187,120,0.15)",

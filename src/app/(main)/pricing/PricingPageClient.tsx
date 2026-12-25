@@ -717,7 +717,7 @@ const FAQ = [
   },
   {
     q: 'Do you offer refunds?',
-    a: 'We don\'t offer refunds on plans or top-ups. If a generation fails, its credits go back to your balance automatically. To test the AI models first, start with Spark — ₹99 / $1.99, one-time, 100 credits.'
+    a: 'We don\'t offer refunds on plans or top-ups. If a generation fails, its credits go back to your balance automatically. To test the AI models first, start with Spark — ₹99 / $1.99 a month, 100 credits.'
   },
 ];
 
@@ -1174,7 +1174,7 @@ export default function PricingPageClient() {
 
     return [
       { name: 'Starter Forge', role: 'BASIC', price: 0, currency: 'FREE', credits: 0, ttsLimit: 600, tagline: 'Explore Scenith free — no card required.', features: ['600 voice chars/mo to try AI voice', '5 speed videos + 5 BG removals/mo', '10 SVG downloads', '720p export with watermark', 'Upgrade to unlock AI image & video'] },
-      { name: 'Spark', role: 'SPARK', ...priced(p.spark, o.spark), credits: 100, ttsLimit: 3000, tagline: 'Ignite your first AI creation.', features: ['3,000 voice chars', 'All tools unlocked', '1080p · No watermark', 'One-time purchase'] },
+      { name: 'Spark', role: 'SPARK', ...priced(p.spark, o.spark), credits: 100, ttsLimit: 3000, tagline: 'Ignite your first AI creation.', features: ['3,000 voice chars', 'All tools unlocked', '1080p · No watermark', 'Renews monthly · cancel anytime'] },
       { name: 'Starter Pack', role: 'MICRO', ...priced(p.micro, o.micro), credits: 200, ttsLimit: 10000, tagline: 'Dip your toes in — low commitment.', features: ['10,000 voice chars/mo', 'All tools unlocked', '1080p · No watermark', 'Topups available'] },
       { name: 'Starter Plus', role: 'STARTER_PLUS', ...priced(p.starterPlus, o.starterPlus), credits: 500, ttsLimit: 25000, tagline: 'More room to create every month.', features: ['25,000 voice chars/mo', 'All tools unlocked', '1080p · No watermark', 'Topups available'] },
       { name: 'Creator Lite', role: 'CREATOR_LITE', ...priced(p.lite, o.lite), credits: 1200, ttsLimit: 50000, tagline: 'Create with AI — and know what to post next.', features: ['🗓️ Content Engine — 25 planning days/mo', '50,000 voice chars/mo', 'All AI models unlocked', '1080p · No watermark', '30 speed videos · 100 BG removals', 'Unlimited SVGs · Topups available'] },
@@ -1241,11 +1241,11 @@ export default function PricingPageClient() {
 
           <motion.h1 className="v3-h1" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.08 }}>
             Create AI Images, Videos<br />
-            & Voice <em>Without Limits</em>
+            & Voice <em>In One Place</em>
           </motion.h1>
 
           <motion.p className="v3-hero-sub" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.16 }}>
-            One unified credit pool for every AI tool. Start free — upgrade when you're ready to create more.
+            One unified credit pool for every AI tool. Plans from ₹99/month — cancel anytime.
           </motion.p>
           <div className="v3-plans-wrap">
             <div className="v3-plans-row">
@@ -1441,11 +1441,11 @@ export default function PricingPageClient() {
                             </div>
                           ) : (
                             <div className="v3-price-area">
-                              {plan.originalPrice && <div className="v3-price-strike">{plan.symbol}{plan.originalPrice}{plan.role === 'SPARK' ? '' : '/mo'}</div>}
+                              {plan.originalPrice && <div className="v3-price-strike">{plan.symbol}{plan.originalPrice}/mo</div>}
                               <div className="v3-price-row">
                                 <span className="v3-price-sym">{plan.symbol}</span>
                                 <span className="v3-price-num">{plan.price}</span>
-                                <span className="v3-price-per">{plan.role === 'SPARK' ? 'one-time' : '/mo'}</span>
+                                <span className="v3-price-per">/mo</span>
                               </div>
                               <span className="v3-price-save">✓ 25% introductory discount</span>
                             </div>
@@ -1469,9 +1469,9 @@ export default function PricingPageClient() {
                                 ) : (
                                   <>
                                     <div className="v3-usage-credits">
-                                      <strong>{u.total.toLocaleString()}</strong> credits{plan.role === 'SPARK' ? '' : ' / mo'}
+                                      <strong>{u.total.toLocaleString()}</strong> credits / mo
                                     </div>
-                                    <div className="v3-usage-title">{plan.role === 'SPARK' ? 'You can create' : 'Every month you can create'}</div>
+                                    <div className="v3-usage-title">Every month you can create</div>
                                     <div className="v3-usage-grid">
                                       <div className="v3-usage-stat">
                                         <span className="v3-usage-num">{u.videos}</span>
@@ -1490,7 +1490,7 @@ export default function PricingPageClient() {
                                       </div>
                                     )}
                                     <div className="v3-usage-note">
-                                      Up to — based on 5s H3 Max Turbo 480p videos (24 cr) and FLUX 3.1 images (5 cr). Premium models use more credits.
+                                      Based on 5s H3 Max Turbo 480p videos (24 cr) and FLUX 3.1 images (5 cr). Premium models use more credits.
                                     </div>
                                   </>
                                 )}
@@ -1607,11 +1607,11 @@ export default function PricingPageClient() {
                             </div>
                           ) : (
                             <div className="v3-price-area">
-                              {plan.originalPrice && <div className="v3-price-strike">{plan.symbol}{plan.originalPrice}{plan.role === 'SPARK' ? '' : '/mo'}</div>}
+                              {plan.originalPrice && <div className="v3-price-strike">{plan.symbol}{plan.originalPrice}/mo</div>}
                               <div className="v3-price-row">
                                 <span className="v3-price-sym">{plan.symbol}</span>
                                 <span className="v3-price-num">{plan.price}</span>
-                                <span className="v3-price-per">{plan.role === 'SPARK' ? 'one-time' : '/mo'}</span>
+                                <span className="v3-price-per">/mo</span>
                               </div>
                               <span className="v3-price-save">✓ 25% introductory discount</span>
                             </div>
@@ -1635,9 +1635,9 @@ export default function PricingPageClient() {
                                 ) : (
                                   <>
                                     <div className="v3-usage-credits">
-                                      <strong>{u.total.toLocaleString()}</strong> credits{plan.role === 'SPARK' ? '' : ' / mo'}
+                                      <strong>{u.total.toLocaleString()}</strong> credits / mo
                                     </div>
-                                    <div className="v3-usage-title">{plan.role === 'SPARK' ? 'You can create' : 'Every month you can create'}</div>
+                                    <div className="v3-usage-title">Every month you can create</div>
                                     <div className="v3-usage-grid">
                                       <div className="v3-usage-stat">
                                         <span className="v3-usage-num">{u.videos}</span>
@@ -1656,7 +1656,7 @@ export default function PricingPageClient() {
                                       </div>
                                     )}
                                     <div className="v3-usage-note">
-                                      Up to — based on 5s H3 Max Turbo 480p videos (24 cr) and FLUX 3.1 images (5 cr). Premium models use more credits.
+                                      Based on 5s H3 Max Turbo 480p videos (24 cr) and FLUX 3.1 images (5 cr). Premium models use more credits.
                                     </div>
                                   </>
                                 )}
@@ -1730,7 +1730,7 @@ export default function PricingPageClient() {
                     <ul className="v3-feats" style={{ marginTop: 14 }}>
                       <li className="v3-feat v3-feat-hl"><span className="v3-feat-ico v">✦</span><strong>{pack.credits.toLocaleString()} credits</strong> added instantly</li>
                       <li className="v3-feat v3-feat-hl"><span className="v3-feat-ico v">🎙️</span><strong>{pack.voiceChars.toLocaleString()} AI voice characters</strong> included</li>
-                      <li className="v3-feat"><span className="v3-feat-ico y">✓</span>{pack.perCreditLabel === '—' ? 'Best per-credit rate' : `${pack.perCreditLabel} — best rate`}</li>
+                      <li className="v3-feat"><span className="v3-feat-ico y">✓</span>{pack.perCreditLabel === '—' ? 'Per-credit rate' : pack.planType === 'TOPUP_LARGE' ? `${pack.perCreditLabel} — best rate` : pack.perCreditLabel}</li>
                       <li className="v3-feat"><span className="v3-feat-ico y">✓</span>Credits power video, images & editing tools</li>
                       <li className="v3-feat"><span className="v3-feat-ico y">✓</span>Extends credit expiry by 30 days</li>
                     </ul>
@@ -1868,7 +1868,7 @@ export default function PricingPageClient() {
               </thead>
               <tbody>
                 {[
-                  ['Monthly Credits',          '0',     '100 (one-time)',          '200',          '500',          '1,200',        '2,500',        '5,200'],
+                  ['Monthly Credits',          '0',     '100',          '200',          '500',          '1,200',        '2,500',        '5,200'],
                   ['🎬 AI videos (up to)',      '0',     '4',            '8',            '20',            '50',           '104',          '216'],
                   ['🖼️ AI images (up to)',      '0',     '20',           '40',           '100',           '240',          '500',          '1,040'],
                   ['🗓️ Content Engine',        '✗',     '✗',            '✗',            '✗',            '✓',            '✓',            '✓'],
